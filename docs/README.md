@@ -1,5 +1,5 @@
 # CampusNest — User Manual & Docs
-
+- **[ARCHITECTURE.md](./ARCHITECTURE.md)** — system diagram, frontend modules, database schema, security modes, and auth flow
 Full visual guide: **[Campus_Nest_Manual.pdf](./Campus_Nest_Manual.pdf)** · Live app: **[campusnestv1.netlify.app](https://campusnestv1.netlify.app/)**
 
 ## Guide Contents
