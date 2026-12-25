@@ -1,0 +1,14 @@
+{
+  "name": "campusnest",
+  "version": "4.0.0",
+  "private": true,
+  "description": "CampusNest — verified campus community app (static HTML/CSS/JS + Supabase)",
+  "scripts": {
+    "test": "node tests/run.js",
+    "test:security": "node tests/run.js security",
+    "serve": "npx --yes serve . -l 3000"
+  },
+  "devDependencies": {
+    "puppeteer": "^23.0.0"
+  }
+}

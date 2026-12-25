@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Console — CampusNest</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%237C5CFC'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='20'>🎓</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070912; --bg2:#0D1024;
+      --card:rgba(16,20,43,.92); --card-solid:#10142B;
+      --border:rgba(255,255,255,.09);
+      --t1:#F4F2FF; --t2:#B7B3D6; --t3:#7E7AA3;
+      --acc:#7C5CFC; --acc-rgb:124,92,252;
+      --acc2:#FF5FA0; --acc2-rgb:255,95,160;
+      --grn:#3DDBA9; --grn-rgb:61,219,169;
+      --red:#FF6B81;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; color:var(--t1); background:var(--bg);
+      font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+      -webkit-font-smoothing:antialiased;
+      display:grid; place-items:center; padding:28px 20px;
+      position:relative; overflow-x:hidden;
+      background-image:
+        radial-gradient(ellipse 60% 45% at 12% -8%, rgba(124,92,252,.30), transparent 62%),
+        radial-gradient(ellipse 50% 38% at 92% 6%,  rgba(255,95,160,.20), transparent 62%),
+        radial-gradient(ellipse 45% 40% at 72% 108%, rgba(0,229,195,.10), transparent 62%);
+    }
+    body::after{
+      content:''; position:fixed; inset:0; pointer-events:none; opacity:.35;
+      background-image:linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size:56px 56px;
+      mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 78%);
+      -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 78%);
+    }
+
+    .shell{
+      width:100%; max-width:980px; display:grid; grid-template-columns:1.05fr 420px;
+      gap:52px; align-items:center; position:relative; z-index:1;
+    }
+
+    /* ── left showcase ── */
+    .show{ padding-right:8px; }
+    .brand{ display:flex; align-items:center; gap:11px; margin-bottom:26px; }
+    .mark{
+      width:44px; height:44px; border-radius:14px; display:grid; place-items:center; font-size:21px;
+      background:linear-gradient(135deg,var(--acc),var(--acc2));
+      box-shadow:0 12px 30px rgba(var(--acc-rgb),.42);
+    }
+    .brand b{ font-family:'Plus Jakarta Sans',sans-serif; font-size:19px; letter-spacing:-.4px; }
+    .brand b span{ background:linear-gradient(135deg,var(--acc),var(--acc2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:7px; font-size:10.5px; font-weight:700;
+      letter-spacing:1.4px; text-transform:uppercase; color:#FFD77A;
+      background:rgba(255,184,48,.10); border:1px solid rgba(255,184,48,.28);
+      padding:6px 12px; border-radius:99px; margin-bottom:16px;
+    }
+    h1{
+      margin:0 0 12px; font-family:'Plus Jakarta Sans',sans-serif;
+      font-size:40px; line-height:1.08; letter-spacing:-1.4px;
+    }
+    h1 em{
+      font-style:normal;
+      background:linear-gradient(120deg,var(--acc),var(--acc2));
+      -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    }
+    .lede{ margin:0 0 26px; font-size:14px; line-height:1.7; color:var(--t2); max-width:42ch; }
+    .feats{ display:grid; gap:10px; }
+    .feat{
+      display:flex; gap:12px; align-items:flex-start; padding:13px 15px;
+      background:rgba(255,255,255,.035); border:1px solid var(--border); border-radius:15px;
+    }
+    .feat i{
+      width:32px; height:32px; border-radius:10px; display:grid; place-items:center;
+      font-size:15px; font-style:normal; flex-shrink:0;
+    }
+    .feat:nth-child(1) i{ background:rgba(var(--acc-rgb),.20); box-shadow:0 0 0 1px rgba(var(--acc-rgb),.25) }
+    .feat:nth-child(2) i{ background:rgba(var(--grn-rgb),.18); box-shadow:0 0 0 1px rgba(var(--grn-rgb),.25) }
+    .feat:nth-child(3) i{ background:rgba(var(--acc2-rgb),.18); box-shadow:0 0 0 1px rgba(var(--acc2-rgb),.25) }
+    .feat b{ display:block; font-size:12.8px; margin-bottom:2px; }
+    .feat span{ font-size:11.6px; color:var(--t3); line-height:1.5; }
+
+    /* ── card ── */
+    .card{
+      background:var(--card); border:1px solid var(--border); border-radius:26px;
+      padding:30px 28px 24px; position:relative; overflow:hidden;
+      box-shadow:0 40px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06);
+      backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px);
+      animation:in .5s cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes in{ from{opacity:0; transform:translateY(18px) scale(.98)} to{opacity:1; transform:none} }
+    .card::before{
+      content:''; position:absolute; top:0; left:22px; right:22px; height:1px;
+      background:linear-gradient(90deg,transparent,rgba(var(--acc-rgb),.85),rgba(var(--acc2-rgb),.7),transparent);
+    }
+    .card::after{
+      content:''; position:absolute; top:-70px; left:50%; transform:translateX(-50%);
+      width:260px; height:150px; pointer-events:none;
+      background:radial-gradient(ellipse at center, rgba(var(--acc-rgb),.22), transparent 70%);
+    }
+    .chead{ text-align:center; margin-bottom:22px; position:relative; }
+    .chead .lock{
+      width:50px; height:50px; margin:0 auto 12px; border-radius:16px; display:grid; place-items:center;
+      font-size:22px; background:linear-gradient(135deg, rgba(var(--acc-rgb),.28), rgba(var(--acc2-rgb),.18));
+      border:1px solid rgba(var(--acc-rgb),.32); box-shadow:0 10px 26px rgba(var(--acc-rgb),.25);
+    }
+    .chead h2{ margin:0 0 4px; font-family:'Plus Jakarta Sans',sans-serif; font-size:20px; letter-spacing:-.4px; }
+    .chead p{ margin:0; font-size:12.3px; color:var(--t3); }
+
+    .field{ margin-bottom:13px; }
+    .field label{
+      display:block; font-size:10.5px; font-weight:700; letter-spacing:1.1px;
+      text-transform:uppercase; color:var(--t3); margin-bottom:6px;
+    }
+    .wrap{ position:relative; }
+    input{
+      width:100%; padding:13px 14px; border-radius:13px; font-size:13.5px;
+      background:rgba(255,255,255,.045); border:1px solid var(--border); color:var(--t1);
+      font-family:inherit; transition:border-color .18s, box-shadow .18s, background .18s;
+    }
+    input::placeholder{ color:#5E5A7E; }
+    input:focus{
+      outline:none; border-color:rgba(var(--acc-rgb),.65);
+      box-shadow:0 0 0 4px rgba(var(--acc-rgb),.14); background:rgba(255,255,255,.06);
+    }
+    input.err{ border-color:rgba(255,107,129,.6); box-shadow:0 0 0 4px rgba(255,107,129,.12); }
+    #togglePw{
+      position:absolute; right:8px; top:50%; transform:translateY(-50%);
+      background:none; border:none; color:var(--t3); font-size:15px; cursor:pointer;
+      padding:6px 8px; border-radius:8px; line-height:1;
+    }
+    #togglePw:hover{ color:var(--t1); background:rgba(255,255,255,.06); }
+
+    .row{ display:flex; align-items:center; justify-content:space-between; margin:2px 0 16px; }
+    .row label{ display:flex; align-items:center; gap:7px; font-size:12px; color:var(--t2); cursor:pointer; }
+    .row input[type=checkbox]{ width:14px; height:14px; accent-color:var(--acc); }
+    .row a{ font-size:12px; color:var(--acc); text-decoration:none; }
+    .row a:hover{ text-decoration:underline; }
+
+    button.go{
+      width:100%; padding:14px; border:none; border-radius:14px; cursor:pointer;
+      font-family:'Plus Jakarta Sans',sans-serif; font-size:14px; font-weight:800; color:#fff;
+      background:linear-gradient(135deg,var(--acc),var(--acc2));
+      box-shadow:0 14px 32px rgba(var(--acc-rgb),.34);
+      transition:transform .16s, box-shadow .2s, opacity .2s;
+      display:flex; align-items:center; justify-content:center; gap:9px;
+    }
+    button.go:hover:not(:disabled){ transform:translateY(-1px); box-shadow:0 18px 40px rgba(var(--acc-rgb),.46); }
+    button.go:active:not(:disabled){ transform:translateY(1px); }
+    button.go:disabled{ opacity:.65; cursor:progress; }
+    .spin{
+      width:15px; height:15px; border-radius:50%; border:2px solid rgba(255,255,255,.35);
+      border-top-color:#fff; animation:sp .7s linear infinite; display:none;
+    }
+    button.go.busy .spin{ display:block }
+    @keyframes sp{ to{ transform:rotate(360deg) } }
+
+    .msg{
+      display:none; margin:0 0 14px; padding:11px 13px; border-radius:12px;
+      font-size:12.3px; line-height:1.55;
+    }
+    .msg.show{ display:block }
+    .msg.bad{ background:rgba(255,107,129,.10); border:1px solid rgba(255,107,129,.30); color:#FFB3BF; }
+    .msg.ok{ background:rgba(var(--grn-rgb),.10); border:1px solid rgba(var(--grn-rgb),.30); color:#8CF0CC; }
+    .msg.info{ background:rgba(var(--acc-rgb),.10); border:1px solid rgba(var(--acc-rgb),.28); color:#C9BAFF; }
+
+    .cfoot{ margin-top:18px; padding-top:14px; border-top:1px solid var(--border); text-align:center; }
+    .cfoot a{ font-size:11.8px; color:var(--t3); text-decoration:none; }
+    .cfoot a:hover{ color:var(--acc) }
+    .pagefoot{
+      position:fixed; left:0; right:0; bottom:12px; text-align:center;
+      font-size:10px; letter-spacing:.5px; color:var(--t3); z-index:1;
+    }
+
+    /* success state */
+    .done{ display:none; text-align:center; padding:14px 0 6px; }
+    .done.show{ display:block }
+    .done .tick{
+      width:64px; height:64px; margin:0 auto 16px; border-radius:50%; display:grid; place-items:center;
+      font-size:28px; background:linear-gradient(135deg,var(--grn),#1FB98A);
+      box-shadow:0 14px 34px rgba(var(--grn-rgb),.35); animation:pop .45s cubic-bezier(.34,1.56,.64,1) both;
+    }
+    @keyframes pop{ from{transform:scale(.5); opacity:0} to{transform:scale(1); opacity:1} }
+    .done h3{ margin:0 0 6px; font-size:17px; }
+    .done p{ margin:0; font-size:12.5px; color:var(--t2); }
+    .bar{ margin:18px auto 0; width:170px; height:4px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+    .bar i{ display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,var(--acc),var(--acc2)); animation:fill .9s ease forwards; }
+    @keyframes fill{ to{ width:100% } }
+
+    @media (max-width:980px){
+      .shell{ grid-template-columns:1fr; max-width:430px; gap:0 }
+      .show{ display:none }
+    }
+    @media (prefers-reduced-motion:reduce){ *{ animation-duration:.01ms !important; transition-duration:.01ms !important } }
+  </style>
+</head>
+<body>
+
+<div class="shell">
+  <section class="show">
+    <div class="brand"><div class="mark">🎓</div><b>Campus<span>Nest</span></b></div>
+    <div class="eyebrow">Admin access only</div>
+    <h1>Run the campus,<br><em>not the feed.</em></h1>
+    <p class="lede">
+      Sign in with your Supabase admin account to approve students, publish section
+      timetables, moderate reports and remove reviews — every action is written straight
+      to the database.
+    </p>
+    <div class="feats">
+      <div class="feat"><i>✅</i><div><b>Approve & manage students</b><span>Verify hall tickets, edit academic details, grant XP</span></div></div>
+      <div class="feat"><i>📅</i><div><b>Publish timetables</b><span>Create sections, upload boards, delete old ones</span></div></div>
+      <div class="feat"><i>🛡️</i><div><b>Moderate content</b><span>Handle reports, delete reviews, remove posts</span></div></div>
+    </div>
+  </section>
+
+  <main class="card">
+    <div class="chead">
+      <div class="lock">🔐</div>
+      <h2>Admin Console</h2>
+      <p>Supabase account · email &amp; password</p>
+    </div>
+
+    <div class="msg" id="msg"></div>
+
+    <form id="form" autocomplete="on" novalidate>
+      <div class="field">
+        <label for="email">Admin email</label>
+        <div class="wrap">
+          <input id="email" name="email" type="email" placeholder="you@kmce.in" autocomplete="username" spellcheck="false" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="wrap">
+          <input id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required style="padding-right:44px">
+          <button type="button" id="togglePw" aria-label="Show password">👁</button>
+        </div>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="remember" checked> Keep me signed in</label>
+        <a href="index.html">Student app →</a>
+      </div>
+      <button class="go" id="submit" type="submit"><span class="spin" aria-hidden="true"></span><span id="submitLbl">Sign in to console</span></button>
+    </form>
+
+    <div class="done" id="done">
+      <div class="tick">✓</div>
+      <h3>Verified</h3>
+      <p id="doneSub">Opening the admin console…</p>
+      <div class="bar"><i></i></div>
+    </div>
+
+    <div class="cfoot"><a href="index.html">← Back to CampusNest</a></div>
+  </main>
+</div>
+
+<div class="pagefoot">developed by Lucky Apple</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="js/00-config.js"></script>
+<script>
+(function () {
+  var CFG = window.CAMPUSNEST_CONFIG || {};
+  var URL_ = (CFG.SUPABASE_URL || '').trim();
+  var KEY  = (CFG.SUPABASE_ANON_KEY || '').trim();
+  var CONFIGURED = /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(URL_) && KEY && KEY.indexOf('YOUR-') !== 0;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var msgEl = $('msg'), form = $('form'), btn = $('submit'), lbl = $('submitLbl');
+
+  function say(kind, text) {
+    msgEl.className = 'msg show ' + kind;
+    msgEl.innerHTML = text;
+  }
+  function clearMsg() { msgEl.className = 'msg'; msgEl.innerHTML = ''; }
+  function busy(on) {
+    btn.disabled = on;
+    btn.classList.toggle('busy', on);
+    lbl.textContent = on ? 'Verifying…' : 'Sign in to console';
+  }
+  function initials(name) {
+    return (name || '?').trim().split(/\s+/).map(function (w) { return w[0] || ''; }).join('').slice(0, 2).toUpperCase();
+  }
+  function rest(path, opts) {
+    opts = opts || {};
+    opts.headers = Object.assign({
+      'apikey': KEY,
+      'Authorization': 'Bearer ' + KEY,
+      'Content-Type': 'application/json'
+    }, opts.headers || {});
+    return fetch(URL_ + '/rest/v1/' + path, opts).then(function (r) {
+      if (!r.ok) return r.text().then(function (t) { throw new Error(r.status + ': ' + t.slice(0, 180)); });
+      // 201/204 with return=minimal have an empty body — don't try to parse it
+      return r.text().then(function (txt) {
+        if (!txt) return null;
+        try { return JSON.parse(txt); } catch (e) { return null; }
+      });
+    });
+  }
+
+  // ── already signed in through this page? go straight in ──
+  try {
+    var saved = localStorage.getItem('cn_uid');
+    if (saved && sessionStorage.getItem('cn_admin_ok') === '1') {
+      location.replace('index.html');
+      return;
+    }
+  } catch (e) {}
+
+  // ── sign-in throttle: 5 failures → 1 min, then 5 min, then 25 min ──
+  var adminThrottle = (function () {
+    var KEY = 'cn_admin_attempts';
+    function read() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+    function write(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+    return {
+      check: function () {
+        var st = read();
+        if (!st.lockedUntil || Date.now() >= st.lockedUntil) return null;
+        return 'Too many failed attempts. Try again in ' + Math.max(1, Math.ceil((st.lockedUntil - Date.now()) / 60000)) + ' min.';
+      },
+      fail: function () {
+        var st = read();
+        st.fails = (st.fails || 0) + 1;
+        if (st.fails >= 5) {
+          st.blocks = (st.blocks || 0) + 1;
+          st.lockedUntil = Date.now() + Math.min(30, Math.pow(5, st.blocks - 1)) * 60000;
+          st.fails = 0;
+        }
+        write(st);
+      },
+      reset: function () { write({}); }
+    };
+  })();
+
+  $('togglePw').addEventListener('click', function () {
+    var p = $('password');
+    var show = p.type === 'password';
+    p.type = show ? 'text' : 'password';
+    this.textContent = show ? '🙈' : '👁';
+    this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+  });
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    clearMsg();
+    var email = ($('email').value || '').trim().toLowerCase();
+    var pass  = $('password').value || '';
+    $('email').classList.remove('err');
+    $('password').classList.remove('err');
+
+    if (!CONFIGURED) {
+      say('bad', 'Database not configured. Open <code>js/00-config.js</code> and paste your Supabase URL and anon key.');
+      return;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      $('email').classList.add('err'); say('bad', 'Enter a valid email address.'); return;
+    }
+    if (!pass) {
+      $('password').classList.add('err'); say('bad', 'Enter your password.'); return;
+    }
+    if (!window.supabase || !window.supabase.createClient) {
+      say('bad', 'Could not load the Supabase client — check your connection and reload.');
+      return;
+    }
+
+    // simple escalating throttle — Supabase Auth rate-limits too, this just
+    // stops someone hammering the form from one browser
+    var lock = adminThrottle.check();
+    if (lock) { say('bad', lock); return; }
+
+    busy(true);
+    try {
+      var sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: false } });
+
+      // 1. Supabase Auth — only users you created in Authentication → Users can pass
+      var res = await sb.auth.signInWithPassword({ email: email, password: pass });
+      if (res.error) {
+        adminThrottle.fail();
+        var m = (res.error.message || '').toLowerCase();
+        if (m.indexOf('invalid') > -1) say('bad', 'Wrong email or password.');
+        else if (m.indexOf('confirm') > -1) say('bad', 'That account is not confirmed yet — confirm it in Supabase → Authentication → Users.');
+        else say('bad', 'Sign-in failed: ' + res.error.message);
+        busy(false); return;
+      }
+
+      var authUser = res.data && res.data.user;
+      var displayName = (authUser && authUser.user_metadata && (authUser.user_metadata.full_name || authUser.user_metadata.name)) || email.split('@')[0];
+
+      // 2. find the matching CampusNest record
+      var rows = await rest('cn_users?select=data&data->>email=ilike.' + encodeURIComponent(email));
+      var record = rows && rows[0] ? (typeof rows[0].data === 'string' ? JSON.parse(rows[0].data) : rows[0].data) : null;
+
+      if (record && record.role !== 'admin') {
+        await sb.auth.signOut().catch(function () {});
+        say('bad', 'This account is a student account, not an admin. Ask the owner to set <code>role: "admin"</code> on its <code>cn_users</code> row.');
+        busy(false); return;
+      }
+
+      if (!record) {
+        // 3. no record for this email.
+        //    Only bootstrap when the project has no admin at all — otherwise a
+        //    Supabase user that merely exists in Authentication must not become
+        //    an admin by signing in here.
+        var existingAdmins = await rest('cn_users?select=data&data->>role=eq.admin&limit=5');
+        var admins = (existingAdmins || []).map(function (r) {
+          return typeof r.data === 'string' ? JSON.parse(r.data) : r.data;
+        }).filter(Boolean);
+
+        // the app seeds an admin row with no password — the first Supabase Auth
+        // user to sign in here claims it, so a fresh install is never locked out
+        var placeholder = admins.filter(function (a) {
+          return a.id === 'admin' && !a.pass && !a.authClaimed;
+        })[0];
+        if (placeholder) {
+          var claimed = Object.assign({}, placeholder, {
+            email: email,
+            name: placeholder.name || displayName,
+            authClaimed: true,
+            claimedAt: Date.now()
+          });
+          await rest('cn_users?id=eq.admin', {
+            method: 'PATCH',
+            headers: { 'Prefer': 'return=minimal' },
+            body: JSON.stringify({ data: claimed, updated_at: new Date().toISOString() })
+          });
+          record = claimed;
+        }
+
+        if (record) {
+          // claimed — fall through to the hand-off below
+        } else if (admins.length) {
+          await sb.auth.signOut().catch(function () {});
+          say('bad', 'There is no CampusNest admin for <strong>' + email + '</strong>. ' +
+                     'Add a <code>cn_users</code> row with <code>role: "admin"</code> for this email, then sign in again.');
+          busy(false); return;
+        }
+        if (!record) {
+        var id = 'adm_' + Math.random().toString(36).slice(2, 10);
+        var data = {
+          id: id, name: displayName, email: email, role: 'admin', status: 'approved',
+          dept: 'Administration', year: '-', hall: '', av: initials(displayName),
+          color: '#e74c3c', xp: 0, weeklyXp: 0, trust: 100, joined: Date.now(), bio: ''
+        };
+        await rest('cn_users', {
+          method: 'POST',
+          headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify([{ id: id, data: data, updated_at: new Date().toISOString() }])
+        });
+        record = data;
+        }
+      }
+
+      adminThrottle.reset();
+
+      // 4. with a data API configured, trade the Supabase session for an app
+      //    session token — the app cannot read or write without one
+      var writeApi = (CFG.WRITE_API_URL || '').trim();
+      if (writeApi) {
+        var sess = await sb.auth.getSession();
+        var accessToken = sess && sess.data && sess.data.session ? sess.data.session.access_token : '';
+        var ok = false;
+        try {
+          var r = await fetch(writeApi, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ op: 'admin-login', accessToken: accessToken })
+          });
+          if (r.ok) { var j = await r.json(); if (j && j.token) { localStorage.setItem('cn_session', j.token); ok = true; } }
+        } catch (e) {}
+        if (!ok) {
+          await sb.auth.signOut().catch(function () {});
+          say('bad', 'Signed in to Supabase, but the app could not start a session. Check that <code>supabase/functions/api</code> is deployed and <code>WRITE_API_URL</code> is correct.');
+          busy(false); return;
+        }
+      }
+
+      // 5. hand the session to the app
+      try {
+        localStorage.setItem('cn_uid', record.id);
+        localStorage.setItem('cn_local_bind', 'bind_' + Math.random().toString(36).slice(2, 12));
+        sessionStorage.setItem('cn_uid', record.id);
+        sessionStorage.setItem('cn_admin_ok', '1');
+        sessionStorage.setItem('cn_open_admin', '1');
+      } catch (e) {}
+
+      await sb.auth.signOut().catch(function () {});   // do not leave a Supabase session behind
+
+      $('doneSub').textContent = 'Signed in as ' + (record.name || email) + ' — opening the console…';
+      form.style.display = 'none';
+      $('done').classList.add('show');
+      setTimeout(function () { location.replace('index.html'); }, 900);
+
+    } catch (err) {
+      var t = String(err && err.message || err);
+      if (/Failed to fetch|NetworkError|Load failed/i.test(t)) {
+        say('bad', 'Could not reach Supabase. Check the project URL in <code>js/00-config.js</code> and your connection.');
+      } else if (/^401|^403/.test(t)) {
+        say('bad', 'The anon key was rejected. Re-copy it from Project Settings → API.');
+      } else if (/^404/.test(t)) {
+        say('bad', 'The <code>cn_users</code> table was not found — run <code>database/schema.sql</code> in the Supabase SQL editor.');
+      } else {
+        say('bad', 'Something went wrong: ' + t.slice(0, 160));
+      }
+      busy(false);
+    }
+  });
+
+  // small nicety: focus the first empty field
+  ($('email').value ? $('password') : $('email')).focus();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables & local secrets
+.env
+.env.*
+*.local
+js/00-config.local.js
+# Uncomment the line below after you add your real Supabase keys locally:
+# js/00-config.js
+
+# Supabase CLI temporary files
+supabase/.temp/
+supabase/.branches/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Logs & test artifacts
+*.log
+npm-debug.log*
+coverage/

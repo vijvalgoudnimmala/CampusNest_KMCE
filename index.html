@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <!-- Start with the light 'Campus Sunrise' theme; honour the user's saved choice -->
+  <script src="js/00-config.js"></script>
+  <script src="js/00-theme-bootstrap.js"></script>
+  <!-- SPA Router: handles deep-link navigation without a server _redirects file -->
+  <script src="js/01-router-fallback.js"></script>
+  <meta charset="UTF-8">
+  <!-- CSP: 'unsafe-inline' is still required — the markup uses inline onclick= handlers
+       and the app writes inline styles. 'unsafe-eval' was removed: nothing in this build
+       calls eval() or new Function(). Tightening further means moving the handlers to
+       addEventListener and switching to nonces. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' file: 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://*.supabase.co wss://*.supabase.co data: blob:; img-src 'self' file: data: blob: https:; connect-src 'self' file: https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests;">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusNest</title>
+  <meta name="description" content="CampusNest — your verified campus community">
+  <!-- Open Graph / LinkedIn / Twitter preview -->
+  <meta property="og:title" content="CampusNest — Verified Campus Community">
+  <meta property="og:description" content="A full-stack campus app with feeds, doubts, notes, marketplace and real-time chat — built for KMCE students.">
+  <meta property="og:image" content="https://YOUR-SUPABASE-PROJECT.supabase.co/storage/v1/object/public/assets/campusnest-preview.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://campusnest.netlify.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CampusNest — Verified Campus Community">
+  <meta name="twitter:description" content="A full-stack campus app with feeds, doubts, notes, marketplace and real-time chat.">
+  <meta name="twitter:image" content="https://YOUR-SUPABASE-PROJECT.supabase.co/storage/v1/object/public/assets/campusnest-preview.png">
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%236A4DFF'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='20'>🏠</text></svg>">
+  <meta name="theme-color" content="#6A4DFF">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CampusNest">
+  <link rel="manifest" id="pwa-manifest">
+  <!-- Preload critical scripts to reduce render-blocking time -->
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js" as="script">
+  <link rel="preload" href="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js" as="script">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"
+          onerror="this.onerror=null;(function(){var t=document.createElement('script');t.src='https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js';document.head.appendChild(t);})();"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"
+          onerror="this.onerror=null;(function(){var t=document.createElement('script');t.src='https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js';document.head.appendChild(t);})();"></script>
+  <link rel="stylesheet" href="css/01-tokens.css">
+  <link rel="stylesheet" href="css/02-base.css">
+  <link rel="stylesheet" href="css/03-animations.css">
+  <link rel="stylesheet" href="css/04-components.css">
+  <link rel="stylesheet" href="css/05-layout.css">
+  <link rel="stylesheet" href="css/06-accessibility.css">
+  <link rel="stylesheet" href="css/07-app-restyle.css">
+  <link rel="stylesheet" href="css/08-landing.css">
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════
+     LANDING PAGE — merged from campusnest_landing
+══════════════════════════════════════════════════════ -->
+<div id="landing-page">
+<div id="main-landing">
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a class="nav-logo" href="#" onclick="showLanding()">
+      <div class="logo-icon">🏠</div>
+      CampusNest
+    </a>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#leaderboard">Leaderboard</a></li>
+      <li><a href="#community">Community</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn btn-ghost" onclick="_goAuth('login')">Sign In</button>
+      <button class="btn btn-primary" onclick="_goAuth('reg')">Create Account →</button>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="aurora">
+      <div class="aurora-orb orb1"></div>
+      <div class="aurora-orb orb2"></div>
+      <div class="aurora-orb orb3"></div>
+      <div class="aurora-orb orb4"></div>
+    </div>
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">🎓 Exclusively for KMCE Students</div>
+      <h1 class="hero-title">
+        Your Campus,<br>
+        <em>Smarter Together</em>
+      </h1>
+      <p class="hero-sub">
+        Share notes, borrow items, earn XP, solve doubts, and connect with your KMCE community — all in one place.
+      </p>
+      <div class="hero-btns">
+        <button class="btn btn-primary btn-large" onclick="_goAuth('reg')">Create Free Account →</button>
+        <button class="btn btn-ghost btn-large" onclick="_goAuth('login')">Sign In →</button>
+      </div>
+      <div class="hero-pills">
+        <span class="pill"><span class="pill-dot" style="background:var(--acc)"></span>📚 Notes Sharing</span>
+        <span class="pill"><span class="pill-dot" style="background:var(--acc2)"></span>🔄 Borrow & Lend</span>
+        <span class="pill"><span class="pill-dot" style="background:var(--gold)"></span>🏆 Leaderboard</span>
+        <span class="pill"><span class="pill-dot" style="background:var(--acc3)"></span>⚡ XP Points</span>
+        <span class="pill"><span class="pill-dot" style="background:var(--blu)"></span>💬 Doubt Sessions</span>
+        <span class="pill"><span class="pill-dot" style="background:var(--grn)"></span>🗨️ Campus Chats</span>
+      </div>
+    </div>
+    <div class="hero-stickers" aria-hidden="true">
+      <div class="sticker s1"><span class="s-ico">📚</span><div><b>+50 XP</b><small>Notes uploaded</small></div></div>
+      <div class="sticker s2"><span class="s-ico">🔥</span><div><b>7-day streak</b><small>Keep it burning!</small></div></div>
+      <div class="sticker s3"><span class="s-ico">💡</span><div><b>Doubt solved</b><small>in under 5 minutes</small></div></div>
+      <div class="sticker s4"><span class="s-ico">🏆</span><div><b>Rank #3</b><small>This week's leaderboard</small></div></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-strip">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <div class="stat-num"><span id="ls-students">…</span></div>
+        <div class="stat-label">KMCE Students Active</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span id="ls-notes">…</span></div>
+        <div class="stat-label">Notes Shared</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span id="ls-items">…</span></div>
+        <div class="stat-label">Items Borrowed</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span id="ls-doubts">…</span></div>
+        <div class="stat-label">Doubts Resolved</div>
+      </div>
+      <div class="stat-div"></div>
+      <div class="stat-item">
+        <div class="stat-num"><span id="ls-xp">…</span></div>
+        <div class="stat-label">XP Points Earned</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>📚 Notes Sharing</span><span>🔄 Borrow & Lend</span><span>🏆 Leaderboard</span><span>⚡ XP Points</span><span>💬 Doubt Sessions</span><span>🗨️ Campus Chats</span><span>📅 Timetable</span><span>🎯 Daily Streaks</span><span>🍀 Lucky Wheel</span><span>📚 Notes Sharing</span><span>🔄 Borrow & Lend</span><span>🏆 Leaderboard</span><span>⚡ XP Points</span><span>💬 Doubt Sessions</span><span>🗨️ Campus Chats</span><span>📅 Timetable</span><span>🎯 Daily Streaks</span><span>🍀 Lucky Wheel</span></div></div>
+
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div style="text-align:center; max-width:560px; margin:0 auto">
+        <span class="section-label reveal">// campus.features</span>
+        <h2 class="section-title reveal">Everything Your Campus<br>Community Needs</h2>
+        <p class="section-sub reveal" style="margin:0 auto">Built specifically for KMCE students — every feature solves a real campus problem.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card reveal">
+          <div class="feat-icon" style="background:rgba(var(--acc-rgb),0.12)">📚</div>
+          <div class="feat-title">Notes Sharing</div>
+          <div class="feat-desc">Upload and download lecture notes, study materials, and past papers. Organized by department, semester, and subject. Never miss a topic again.</div>
+          <span class="feat-tag">notes.hub</span>
+        </div>
+        <div class="feat-card reveal reveal-delay-1">
+          <div class="feat-icon" style="background:rgba(var(--acc2-rgb),0.12)">🔄</div>
+          <div class="feat-title">Borrow & Lend</div>
+          <div class="feat-desc">List items you're willing to lend — books, calculators, lab equipment. Borrow from peers for free. Build trust with ratings and reviews.</div>
+          <span class="feat-tag" style="color:var(--acc2-ink);background:rgba(var(--acc2-rgb),0.1);border-color:rgba(var(--acc2-rgb),0.2)">marketplace.lending</span>
+        </div>
+        <div class="feat-card reveal reveal-delay-2">
+          <div class="feat-icon" style="background:rgba(var(--gold-rgb),0.12)">🏆</div>
+          <div class="feat-title">Leaderboard</div>
+          <div class="feat-desc">See who's helping the most in your campus community. Weekly, monthly, and all-time rankings. Rise through the tiers — from Freshman to Legend.</div>
+          <span class="feat-tag" style="color:var(--gold-ink);background:rgba(var(--gold-rgb),0.1);border-color:rgba(var(--gold-rgb),0.2)">leaderboard.rank</span>
+        </div>
+        <div class="feat-card reveal">
+          <div class="feat-icon" style="background:rgba(var(--acc3-rgb),0.12)">⚡</div>
+          <div class="feat-title">XP Points System</div>
+          <div class="feat-desc">Earn XP for every contribution — uploading notes, answering doubts, lending items, and participating in sessions. Level up your profile.</div>
+          <span class="feat-tag" style="color:var(--acc3-ink);background:rgba(var(--acc3-rgb),0.1);border-color:rgba(var(--acc3-rgb),0.2)">xp.gamification</span>
+        </div>
+        <div class="feat-card reveal reveal-delay-1">
+          <div class="feat-icon" style="background:rgba(var(--blu-rgb),0.12)">💬</div>
+          <div class="feat-title">Doubt Sessions</div>
+          <div class="feat-desc">Post your academic doubts anytime. Get answers from senior students and peers. Schedule live doubt-clearing sessions by subject.</div>
+          <span class="feat-tag" style="color:var(--blu-ink);background:rgba(var(--blu-rgb),0.1);border-color:rgba(var(--blu-rgb),0.2)">doubts.resolve</span>
+        </div>
+        <div class="feat-card reveal reveal-delay-2">
+          <div class="feat-icon" style="background:rgba(var(--grn-rgb),0.12)">🗨️</div>
+          <div class="feat-title">Campus Chats</div>
+          <div class="feat-desc">Department-wise group chats, direct messages, and announcement channels. Stay connected with batchmates, clubs, and faculty updates.</div>
+          <span class="feat-tag" style="color:var(--grn-ink);background:rgba(var(--grn-rgb),0.1);border-color:rgba(var(--grn-rgb),0.2)">chat.rooms</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" style="background:var(--bg)">
+    <div class="container">
+      <div style="text-align:center; max-width:520px; margin:0 auto">
+        <span class="section-label reveal">// how.it.works</span>
+        <h2 class="section-title reveal">Up & Running in Minutes</h2>
+        <p class="section-sub reveal" style="margin:0 auto">Your KMCE student ID is your pass. Join in four simple steps.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal" style="position:relative">
+          <div class="step-num">1</div>
+          <div class="step-title">Create Account</div>
+          <div class="step-desc">Register with your KMCE college email. Verification ensures only real students get access.</div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="step-card reveal reveal-delay-1" style="position:relative">
+          <div class="step-num">2</div>
+          <div class="step-title">Set Up Profile</div>
+          <div class="step-desc">Add your department, year, and skills. Your profile becomes your campus identity card.</div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="step-card reveal reveal-delay-2" style="position:relative">
+          <div class="step-num">3</div>
+          <div class="step-title">Start Contributing</div>
+          <div class="step-desc">Upload notes, list items to lend, answer doubts. Every action earns you XP points.</div>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="step-card reveal reveal-delay-3">
+          <div class="step-num">4</div>
+          <div class="step-title">Climb the Ranks</div>
+          <div class="step-desc">Watch your XP grow, rise on the leaderboard, and unlock special badges and privileges.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- XP & LEADERBOARD -->
+  <section class="xp-section" id="leaderboard">
+    <div class="container">
+      <div class="xp-layout">
+        <div>
+          <span class="section-label reveal">// xp.leaderboard</span>
+          <h2 class="section-title reveal">Earn, Compete,<br><em style="font-style:italic;background:linear-gradient(135deg,var(--gold),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Rise to the Top</em></h2>
+          <p class="section-sub reveal">Every helpful action earns XP. The more you give to your campus community, the more you gain.</p>
+          <div class="xp-features" style="margin-top:36px">
+            <div class="xp-feat reveal">
+              <div class="xp-feat-icon" style="background:rgba(var(--acc-rgb),0.12)">📤</div>
+              <div>
+                <div class="xp-feat-title">Upload Notes → +50 XP</div>
+                <div class="xp-feat-desc">Share quality notes with verified content for bonus multiplier rewards</div>
+              </div>
+            </div>
+            <div class="xp-feat reveal reveal-delay-1">
+              <div class="xp-feat-icon" style="background:rgba(var(--acc2-rgb),0.12)">✅</div>
+              <div>
+                <div class="xp-feat-title">Resolve a Doubt → +30 XP</div>
+                <div class="xp-feat-desc">Get upvotes on your answers for extra XP and a "Mentor" badge</div>
+              </div>
+            </div>
+            <div class="xp-feat reveal reveal-delay-2">
+              <div class="xp-feat-icon" style="background:rgba(var(--gold-rgb),0.12)">🤝</div>
+              <div>
+                <div class="xp-feat-title">Lend an Item → +20 XP</div>
+                <div class="xp-feat-desc">Successfully completed lending transactions earn you community trust stars</div>
+              </div>
+            </div>
+            <div class="xp-feat reveal reveal-delay-3">
+              <div class="xp-feat-icon" style="background:rgba(var(--acc3-rgb),0.12)">🎯</div>
+              <div>
+                <div class="xp-feat-title">Daily Streak Bonus → +10 XP</div>
+                <div class="xp-feat-desc">Log in every day to maintain your streak and multiply your XP gains</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="xp-card reveal">
+          <div class="lb-header">
+            <div class="lb-title">🏆 Top Contributors</div>
+            <div class="lb-live" id="ls-lb-dot">● Live</div>
+          </div>
+          <div id="ls-lb-rows">
+            <!-- Live rows injected by updateLandingLiveData() -->
+            <div style="padding:28px;text-align:center;color:var(--t3);font-size:13px">Loading rankings…</div>
+          </div>
+          <div style="margin-top:20px;padding-top:20px;border-top:1px solid var(--border)">
+            <button onclick="_goAuth('reg')" class="btn btn-primary" style="width:100%;justify-content:center">Join & Start Earning XP →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY / TESTIMONIALS -->
+  <section class="testimonials-section" id="community">
+    <div class="container">
+      <div style="text-align:center; max-width:520px; margin:0 auto">
+        <span class="section-label reveal">● Live Student Reviews</span>
+        <h2 class="section-title reveal">What KMCE Students<br>Are Saying</h2>
+      </div>
+      <div class="test-grid" id="ls-testimonials">
+        <div style="grid-column:1/-1;text-align:center;padding:32px;color:var(--t3);font-size:13px" id="ls-test-loading">⏳ Loading real reviews…</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="cta-glow"></div>
+    <div class="container" style="position:relative;z-index:2;text-align:center">
+      <div class="reveal">
+        <div class="cta-badge">🏫 KMCE Students Only</div>
+        <h2 class="cta-title">Ready to Ace Your<br><em>Campus Life?</em></h2>
+        <p class="cta-sub">Join hundreds of KMCE students already sharing, learning, and growing together on CampusNest.</p>
+        <div class="cta-btns">
+          <button onclick="_goAuth('reg')" class="btn btn-primary btn-large">🚀 Create Free Account</button>
+          <button onclick="_goAuth('login')" class="btn btn-ghost btn-large">Already have an account →</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" onclick="showLanding()" style="margin-bottom:12px;display:inline-flex">
+          <div class="logo-icon">🏠</div>
+          CampusNest
+        </a>
+        <p>The all-in-one campus platform for KMCE students — built to make college life smarter and more connected.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><a href="#features">Notes Sharing</a></li>
+          <li><a href="#features">Borrow & Lend</a></li>
+          <li><a href="#leaderboard">Leaderboard</a></li>
+          <li><a href="#features">Doubt Sessions</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <ul>
+          <li><a href="#features">Campus Chats</a></li>
+          <li><a href="#features">XP & Profiles</a></li>
+          <li><a href="#community">Student Stories</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="#" onclick="_goAuth('reg')">Register</a></li>
+          <li><a href="#" onclick="_goAuth('login')">Sign In</a></li>
+          <li><a href="#" onclick="openLegal('privacy'); return false;">Privacy Policy</a></li>
+          <li><a href="#" onclick="openLegal('terms'); return false;">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CampusNest · developed by <b>Vijval Goud</b></span>
+      <div class="social-links">
+        <a class="social-link" href="https://www.linkedin.com/in/vijvalgoudnimmala/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — Vijval Goud" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" width="15" height="15"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21H9z"/></svg>
+        </a>
+        <a class="social-link" href="mailto:contact@example.com" aria-label="Email — contact@example.com" title="contact@example.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" width="15" height="15"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 6.5 9 6.5 9-6.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /main-landing -->
+
+</div><!-- /landing-page -->
+
+<!-- Landing page scripts -->
+<script src="js/02-landing-router.js"></script>
+
+
+  <noscript>
+    <div style="font-family:sans-serif;padding:40px;text-align:center;">
+      <h2>CampusNest requires JavaScript</h2>
+      <p>Please enable JavaScript in your browser to use this app.</p>
+    </div>
+  </noscript>
+
+<!-- Particle canvas (subtle star field) -->
+<canvas id="stars-canvas" aria-hidden="true"
+  style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6"></canvas>
+
+<!-- ════════════════════════════════════════
+  AUTH PAGE
+════════════════════════════════════════ -->
+<div id="authPage">
+
+  <!-- Pending approval screen -->
+  <div class="pending-wrap" id="pendingScreen" style="display:none">
+    <div style="font-size:42px;margin-bottom:10px">⏳</div>
+    <div style="font-size:20px;font-weight:800;margin-bottom:8px">Almost there!</div>
+    <div style="font-size:13px;color:var(--t2);line-height:1.7;margin-bottom:20px">
+      Your account is pending admin approval.<br>You'll get access once verified.
+    </div>
+    <button class="btn red" data-action="logout-pending">Sign Out</button>
+  </div>
+
+  <div class="auth-shell" id="authShell">
+    <!-- Left showcase (desktop) -->
+    <div class="auth-showcase" aria-hidden="true">
+      <div class="auth-showcase-badge">🎓 Hall-Ticket Verified Campus Network</div>
+      <h1>One place for <span>notes, doubts &amp; campus life</span>.</h1>
+      <p>Sign in with your college email or Hall Ticket to access semester notes, peer Q&amp;A, section timetables, and the student marketplace.</p>
+      <div class="auth-pillars">
+        <div class="auth-pillar">
+          <div class="auth-pillar-ico">🛡️</div>
+          <div>
+            <div class="auth-pillar-t">Strict Student Verification</div>
+            <div class="auth-pillar-d">Every account is tied to a valid Hall Ticket No. — you pick your own department, year and section.</div>
+          </div>
+        </div>
+        <div class="auth-pillar">
+          <div class="auth-pillar-ico">⚡</div>
+          <div>
+            <div class="auth-pillar-t">1-Click Google Sign-In</div>
+            <div class="auth-pillar-d">Connect your Google account once and jump straight into your campus feed on future visits.</div>
+          </div>
+        </div>
+        <div class="auth-pillar">
+          <div class="auth-pillar-ico">📚</div>
+          <div>
+            <div class="auth-pillar-t">Curated by Your Section</div>
+            <div class="auth-pillar-d">Follow classmates, earn XP for sharing notes, and keep your streak alive.</div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-stats-row">
+        <span class="auth-stat-chip">🏫 CSE · CSM · ECE</span>
+        <span class="auth-stat-chip">🔒 PBKDF2 + OAuth 2.0</span>
+        <span class="auth-stat-chip" id="auth-live-count">✨ Verified Community</span>
+      </div>
+    </div>
+
+    <!-- Auth card -->
+    <div class="acard" id="authCard" style="display:block">
+      <div class="acard-inner-glow" aria-hidden="true"></div>
+      <div class="auth-card-top">
+        <button onclick="showLanding()" style="background:none;border:none;color:var(--t3);font-size:13px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:4px 0;transition:color .2s" onmouseover="this.style.color='var(--t1)'" onmouseout="this.style.color='var(--t3)'">← Back to Home</button>
+        <button id="btn-auth-theme" style="border:1px solid var(--border);background:rgba(255,255,255,.03);font-size:12px;color:var(--t2);padding:5px 10px;border-radius:99px;cursor:pointer" aria-label="Toggle dark mode">🌙 Theme</button>
+      </div>
+
+      <div class="alogo">
+        <div class="alogo-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+        <div class="alogo-txt">CampusNest</div>
+      </div>
+      <div class="asub" id="auth-subtitle">YOUR VERIFIED CAMPUS COMMUNITY</div>
+
+      <div class="atabs" id="auth-tabs" role="tablist" aria-label="Login or Register">
+        <button class="atab on" role="tab" aria-selected="true"
+                data-auth-tab="login" id="tab-login" aria-controls="form-login">Sign In</button>
+        <button class="atab" role="tab" aria-selected="false"
+                data-auth-tab="reg" id="tab-reg" aria-controls="form-reg">Create Account</button>
+      </div>
+
+      <!-- ── LOGIN ── -->
+      <div id="form-login" role="tabpanel" aria-labelledby="tab-login">
+
+        <button type="button" class="btn-google" id="btn-google-login" onclick="signInWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+
+        <div class="auth-divider"><span>or sign in with credentials</span></div>
+
+        <div class="fg">
+          <label class="fl" for="li-email">Email or Hall Ticket No.</label>
+          <input class="fi" type="text" id="li-email"
+                 placeholder="you@college.edu or 25P81A66A5"
+                 autocomplete="username" required>
+          <div class="fi-hint" id="li-email-hint">Sign in with your college email or your 10-character hall ticket</div>
+        </div>
+
+        <div class="fg">
+          <label class="fl" for="li-pass">Password</label>
+          <div style="position:relative">
+            <input class="fi" type="password" id="li-pass"
+                   placeholder="••••••••"
+                   autocomplete="current-password"
+                   style="padding-right:42px" required>
+            <button type="button"
+                    aria-label="Toggle password visibility"
+                    onclick="var i=document.getElementById('li-pass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'"
+                    style="position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:8px;-webkit-tap-highlight-color:transparent">👁</button>
+          </div>
+        </div>
+
+        <div class="errbx" id="li-err" role="alert"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+          <label style="display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--t2);cursor:pointer">
+            <input type="checkbox" id="li-remember" checked style="accent-color:var(--acc)" aria-label="Remember me">
+            Remember me
+          </label>
+          <button type="button" id="link-forgot" class="link-forgot">
+            Forgot password?
+          </button>
+        </div>
+
+        <button class="btnfull" id="login-btn">Sign In →</button>
+
+        <div class="auth-divider"><span>just browsing?</span></div>
+
+        <button type="button" onclick="loginAsGuest()"
+                style="width:100%;padding:10px;border-radius:var(--rs);border:1px solid var(--border);background:transparent;color:var(--t2);font-size:12.5px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px"
+                onmouseover="this.style.borderColor='var(--acc)';this.style.color='var(--acc)';this.style.background='rgba(var(--acc-rgb),.06)'"
+                onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--t2)';this.style.background='transparent'">
+          👀 Preview as Guest (Read-Only)
+        </button>
+
+      </div>
+
+      <!-- ── REGISTER (3 STRICT STEPS) ── -->
+      <div id="form-reg" role="tabpanel" aria-labelledby="tab-reg" style="display:none">
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:18px" id="reg-steps" aria-label="Registration progress">
+          <div class="reg-step-dot active" id="rs-dot-1" title="Step 1: Identity">1</div>
+          <div class="reg-step-line" id="rs-line-1"></div>
+          <div class="reg-step-dot" id="rs-dot-2" title="Step 2: Campus Verification">2</div>
+          <div class="reg-step-line" id="rs-line-2"></div>
+          <div class="reg-step-dot" id="rs-dot-3" title="Step 3: Personalize">3</div>
+        </div>
+
+        <!-- Step 1: Identity & Strict Credentials -->
+        <div id="reg-step-1">
+          <button type="button" class="btn-google" id="btn-google-reg" onclick="signInWithGoogle()">
+            <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+            <span>Quick Sign Up with Google</span>
+          </button>
+          <div class="auth-divider"><span>or create with hall ticket</span></div>
+
+          <div class="fr">
+            <div class="fg">
+              <label class="fl" for="r-name">Full Name</label>
+              <input class="fi" id="r-name" placeholder="Your full name" autocomplete="name" required>
+            </div>
+            <div class="fg">
+              <label class="fl" for="r-hall">Hall Ticket No.</label>
+              <input class="fi" id="r-hall" placeholder="25P81A66A5" autocomplete="off" maxlength="10"
+                     style="text-transform:uppercase;letter-spacing:1.5px;font-weight:700" required
+                     aria-describedby="r-hall-detect">
+            </div>
+          </div>
+          <div class="fi-hint" id="r-hall-detect" style="margin-top:-8px;margin-bottom:10px">10 characters, e.g. 25P81A66A5</div>
+          <div class="fg">
+            <label class="fl" for="r-email">College Email</label>
+            <input class="fi" type="email" id="r-email" placeholder="you@college.edu" autocomplete="email" required>
+          </div>
+          <div class="fr">
+            <div class="fg">
+              <label class="fl" for="r-pass">Password</label>
+              <div style="position:relative">
+                <input class="fi" type="password" id="r-pass" placeholder="Min 8 chars" autocomplete="new-password" style="padding-right:36px" required>
+                <button type="button" onclick="var i=document.getElementById('r-pass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:15px;color:var(--t3);width:32px;height:32px;display:flex;align-items:center;justify-content:center" aria-label="Toggle password visibility">👁</button>
+              </div>
+            </div>
+            <div class="fg">
+              <label class="fl" for="r-pass-cnf">Confirm Password</label>
+              <input class="fi" type="password" id="r-pass-cnf" placeholder="Re-enter" autocomplete="new-password" required>
+            </div>
+          </div>
+          <div style="height:4px;background:var(--border);border-radius:3px;overflow:hidden">
+            <div id="reg-pass-bar" style="height:100%;width:0%;transition:width .3s,background .3s;border-radius:3px"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+            <div class="pw-reqs" id="reg-pw-reqs" style="margin-top:0">
+              <span class="pw-req" id="pwr-len">8+ chars</span>
+              <span class="pw-req" id="pwr-alpha">Letter</span>
+              <span class="pw-req" id="pwr-num">Number</span>
+              <span class="pw-req" id="pwr-match">Match</span>
+            </div>
+            <div class="pass-strength-label" id="reg-pass-label" aria-live="polite" style="margin:0"></div>
+          </div>
+          <div class="errbx" id="r-err-1" role="alert" style="margin-top:12px"></div>
+          <button class="btnfull" id="reg-next-1" style="margin-top:14px;opacity:.5;pointer-events:none">Continue to Verification →</button>
+        </div>
+
+        <!-- Step 2: Campus Verification (Auto-Detected) -->
+        <div id="reg-step-2" style="display:none">
+          <div class="auth-pill-badge" id="reg-auto-badge" style="display:none"></div>
+          <div class="fr">
+            <div class="fg">
+              <label class="fl" for="r-dept">Department</label>
+              <select class="fi" id="r-dept">
+                <option value="">Select…</option>
+                <option value="CSE">CSE — 05</option>
+                <option value="CSM">CSM — 1A</option>
+                <option value="ECE">ECE — 04</option>
+              </select>
+            </div>
+            <div class="fg">
+              <label class="fl" for="r-year">Year</label>
+              <select class="fi" id="r-year">
+                <option value="">Select…</option>
+                <option value="1st Year">1st Year</option>
+                <option value="2nd Year">2nd Year</option>
+                <option value="3rd Year">3rd Year</option>
+                <option value="4th Year">4th Year</option>
+              </select>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl" for="r-section">Section <span style="color:var(--t3);font-weight:400">(auto-filled from hall ticket)</span></label>
+            <select class="fi" id="r-section">
+              <option value="">Select department first…</option>
+            </select>
+            <div class="hint" id="r-section-hint"></div>
+          </div>
+          <div class="fg">
+            <label class="fl" for="r-dob">Date of Birth <span style="color:var(--acc3);font-weight:600">*</span></label>
+            <input class="fi" type="date" id="r-dob" autocomplete="bday" required aria-describedby="r-dob-hint">
+            <div class="fi-hint" id="r-dob-hint">🔑 This is your password recovery key — there is no email reset.</div>
+          </div>
+          <div class="errbx" id="r-err-2" role="alert"></div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <button class="btn sec" id="reg-back-2" style="flex:0 0 auto;padding:11px 16px">← Back</button>
+            <button class="btnfull" id="reg-next-2" style="opacity:.5;pointer-events:none">Continue →</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Personalize & Launch (Skippable) -->
+        <div id="reg-step-3" style="display:none">
+          <div class="fg">
+            <label class="fl" for="r-bio">Bio <span style="color:var(--t3);font-weight:400">(optional, max 200 chars)</span></label>
+            <textarea class="fi" id="r-bio" placeholder="e.g. CSE 2nd year, chess club, open to study groups 🎯"
+              maxlength="200" style="min-height:68px;resize:none" aria-describedby="r-bio-count"></textarea>
+            <div class="char-counter" id="r-bio-count" aria-live="polite">200 left</div>
+          </div>
+          <div class="fg">
+            <label class="fl" for="r-referral">Referral Code <span style="color:var(--t3);font-weight:400">(optional · +20 XP each)</span></label>
+            <input class="fi" id="r-referral" placeholder="e.g. X7K2F1"
+              maxlength="6" style="text-transform:uppercase;letter-spacing:3px;font-family:'Inter',system-ui,sans-serif">
+          </div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--t2);margin:6px 0">👥 Follow Classmates <span style="font-weight:400;color:var(--t3)">(optional)</span></div>
+          <div id="reg-follow-list" style="max-height:145px;overflow-y:auto;display:grid;gap:6px;margin-bottom:12px">
+            <div style="text-align:center;padding:14px;color:var(--t3);font-size:12px">Loading suggestions…</div>
+          </div>
+          <div class="errbx" id="r-err" role="alert"></div>
+          <div style="display:flex;gap:8px">
+            <button class="btn sec" id="reg-back-3" style="flex:0 0 auto;padding:11px 16px">← Back</button>
+            <button class="btnfull" id="btn-send-otp" onclick="doRegister()">🎉 Create Account →</button>
+          </div>
+          <div style="text-align:center;margin-top:10px">
+            <button type="button" onclick="doRegister(true)" style="background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit">Skip personalization &amp; create account</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── GOOGLE FIRST-TIME CAMPUS SETUP ── -->
+      <div id="form-google-setup" style="display:none">
+        <div class="gs-profile-card">
+          <div class="gs-avatar" id="gs-avatar">G</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:700;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="gs-name">Google User</div>
+            <div style="font-size:12px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="gs-email">user@gmail.com</div>
+          </div>
+          <span style="font-size:11px;font-weight:700;color:#4ade80;background:rgba(0,200,120,.12);padding:4px 9px;border-radius:99px">✓ Google</span>
+        </div>
+        <div class="fg">
+          <label class="fl" for="gs-hall">Hall Ticket No. <span style="color:var(--acc3)">*</span></label>
+          <input class="fi" id="gs-hall" placeholder="e.g. 25P81A6601" autocomplete="off" style="text-transform:uppercase" required>
+          <div class="hint" id="gs-hall-hint">Required once to verify your campus batch &amp; section</div>
+        </div>
+        <div class="fr">
+          <div class="fg">
+            <label class="fl" for="gs-dept">Department</label>
+            <select class="fi" id="gs-dept">
+              <option value="">Auto…</option>
+              <option value="CSE">CSE</option>
+              <option value="CSM">CSM</option>
+              <option value="ECE">ECE</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="fl" for="gs-year">Year</label>
+            <select class="fi" id="gs-year" disabled style="opacity:.8">
+              <option value="">Auto…</option>
+            </select>
+          </div>
+        </div>
+        <div class="fr">
+          <div class="fg">
+            <label class="fl" for="gs-section">Section</label>
+            <select class="fi" id="gs-section">
+              <option value="">Auto…</option>
+            </select>
+          </div>
+          <div class="fg">
+            <label class="fl" for="gs-referral">Referral Code <span style="color:var(--t3);font-weight:400">(opt.)</span></label>
+            <input class="fi" id="gs-referral" placeholder="X7K2F1" maxlength="6" style="text-transform:uppercase;letter-spacing:2px;font-family:'Inter',system-ui,sans-serif">
+          </div>
+        </div>
+        <div class="errbx" id="gs-err" role="alert"></div>
+        <button class="btnfull" id="gs-submit-btn" onclick="completeGoogleSetup()">Complete Setup &amp; Enter Campus →</button>
+        <div style="text-align:center;margin-top:10px">
+          <button type="button" onclick="cancelGoogleSetup()" style="background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer;font-family:inherit">Cancel &amp; use a different account</button>
+        </div>
+      </div>
+
+      <!-- ── INLINE FORGOT PASSWORD ── -->
+      <div id="form-forgot" style="display:none">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <div style="font-size:15px;font-weight:800;color:var(--t1)">🔑 Reset Password</div>
+          <button type="button" onclick="setAuthView('login')" style="background:none;border:none;color:var(--acc);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit">← Back to Sign In</button>
+        </div>
+        <div id="ifp-step1">
+          <div style="font-size:12.5px;color:var(--t2);margin-bottom:12px;line-height:1.5">No email needed — verify with your <strong>Hall Ticket No.</strong> and the <strong>Date of Birth</strong> you registered with.</div>
+          <div class="fg">
+            <label class="fl" for="ifp-hall">Hall Ticket No.</label>
+            <input class="fi" id="ifp-hall" placeholder="25P81A66A5" style="text-transform:uppercase;letter-spacing:1.5px;font-weight:700" maxlength="10">
+          </div>
+          <div class="fg">
+            <label class="fl" for="ifp-dob">Date of Birth</label>
+            <input class="fi" type="date" id="ifp-dob" autocomplete="bday">
+          </div>
+          <div class="errbx" id="ifp-err" role="alert"></div>
+          <button type="button" class="btnfull" id="ifp-verify-btn" onclick="ifpVerify()">Verify Identity →</button>
+        </div>
+        <div id="ifp-step2" style="display:none">
+          <div class="fg">
+            <label class="fl" for="ifp-new">New Password</label>
+            <input class="fi" type="password" id="ifp-new" placeholder="Min 8 chars (letter + number)">
+          </div>
+          <div class="fg">
+            <label class="fl" for="ifp-cnf">Confirm New Password</label>
+            <input class="fi" type="password" id="ifp-cnf" placeholder="Re-enter new password">
+          </div>
+          <div class="errbx" id="ifp-err2" role="alert"></div>
+          <button type="button" class="btnfull" onclick="ifpSubmit()">Save New Password →</button>
+        </div>
+      </div>
+
+    </div><!-- /authCard -->
+  </div><!-- /authShell -->
+</div><!-- /authPage -->
+
+<!-- ════════════════════════════════════════
+  APP PAGE
+════════════════════════════════════════ -->
+<div id="appPage">
+  <div id="sidebar-scrim" aria-hidden="true"></div>
+  <!-- Subtle Campus Background Motifs -->
+  <div class="campus-bg-motifs" aria-hidden="true">
+    <svg class="cb-motif cb-m1" width="110" height="110" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <svg class="cb-motif cb-m2" width="120" height="120" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+    <svg class="cb-motif cb-m3" width="95" height="95" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <svg class="cb-motif cb-m4" width="88" height="88" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/></svg>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sbrand">
+      <div class="sbrand-ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+      <div>
+        <div class="sbrand-t1">CampusNest</div>
+        <div class="sbrand-t2">VERIFIED CAMPUS</div>
+      </div>
+    </div>
+
+    <nav aria-label="Discover">
+      <div class="nsec" aria-hidden="true">Discover</div>
+      <button class="ni on" id="ni-feed"      data-view="feed">      <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg></span>Community Feed</button>
+      <button class="ni" id="ni-notes"         data-view="notes">     <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H10a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H14a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg></span>Notes &amp; Resources</button>
+      <button class="ni" id="ni-notereqs"      data-view="notereqs">  <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="12" height="17" rx="2.2"/><path d="M9.5 4V3h5v1"/><path d="M9 10h6M9 14h6M9 18h3.5"/></svg></span>Notes Requests</button>
+      <button class="ni" id="ni-timetable"     data-view="timetable"> <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="M8 14h2M14 14h2M8 17.5h2M14 17.5h2"/></svg></span>Timetable</button>
+      <button class="ni" id="ni-market"        data-view="market">    <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.2 11.2A2 2 0 0 1 16.8 21H7.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>Borrow &amp; Lend</button>
+      <button class="ni" id="ni-doubts"        data-view="doubts">    <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.6l.1.6h5.2l.1-.6c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/></svg></span>Doubt Discussion
+        <span class="nbadge" id="nb-doubts" aria-label="doubts count" style="display:none">0</span>
+      </button>
+    </nav>
+
+    <nav aria-label="Connect">
+      <div class="nsec" aria-hidden="true">Connect</div>
+      <button class="ni" id="ni-chat"          data-view="chat">      <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12.5a7.5 7.5 0 0 1-10.9 6.7L4.5 20.5l1.3-4.1A7.5 7.5 0 1 1 20.5 12.5z"/></svg></span>Messages
+        <span class="nbadge" id="nb-chat" aria-label="unread messages" style="display:none">0</span>
+      </button>
+      <button class="ni" id="ni-notifs"        data-view="notifs">    <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 14 18 9z"/><path d="M10.3 19.5a2 2 0 0 0 3.4 0"/></svg></span>Notifications
+        <span class="nbadge" id="nb-notifs" aria-label="unread notifications" style="display:none">0</span>
+      </button>
+      <button class="ni" id="ni-profile"       data-view="profile">   <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg></span>My Profile</button>
+      <button class="ni" id="ni-leaderboard"   data-view="leaderboard"><span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.5a2.5 2.5 0 0 0 2.5 2.5"/><path d="M16 5.5h2.5a2.5 2.5 0 0 1-2.5 2.5"/><path d="M12 13v4"/><path d="M8.5 20.5h7"/><path d="M10 17.5h4v3h-4z"/></svg></span>Leaderboard</button>
+    </nav>
+
+    <!-- Admin nav (shown only for admins) -->
+    <nav id="admin-nav" style="display:none" aria-label="Admin">
+      <div class="nsec" aria-hidden="true">Admin</div>
+      <button class="ni" id="ni-admin" data-view="admin">
+        <span class="ni-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></span>Admin Panel
+        <span class="nbadge" id="nb-admin" style="background:#e74c3c;display:none" aria-label="pending items">0</span>
+      </button>
+    </nav>
+
+    <!-- Theme toggle in sidebar -->
+    <div style="padding:8px 12px 0">
+      <button id="theme-tog-btn" onclick="toggleTheme()"
+        style="width:100%;display:flex;align-items:center;gap:8px;background:var(--bg2);border:1px solid var(--border);border-radius:var(--rs);padding:7px 11px;font-size:12.5px;color:var(--t2);font-weight:600">
+        <span id="theme-tog-ico" aria-hidden="true">☀️</span>
+        <span id="theme-tog-lbl">Light Mode</span>
+      </button>
+    </div>
+
+    <div class="sfoot">
+      <button class="umini" id="umini-btn" onclick="goView('profile',document.getElementById('ni-profile'))" data-view="profile" aria-label="Go to your profile">
+        <div class="av" id="sb-av" style="width:34px;height:34px;font-size:12px;background:var(--acc)" aria-hidden="true">?</div>
+        <div style="flex:1;min-width:0;text-align:left">
+          <div style="font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" id="sb-name">—</div>
+          <div style="font-size:10.5px;color:var(--t3);font-family:'Inter',system-ui,sans-serif" id="sb-meta">—</div>
+        </div>
+        <div style="font-size:11px;font-family:'Inter',system-ui,sans-serif;color:var(--acc);font-weight:700" id="sb-xp">0 XP</div>
+      </button>
+      <button id="btn-edit-profile"
+        style="width:100%;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:6px;background:rgba(var(--acc-rgb),.12);border:1px solid rgba(var(--acc-rgb),.25);border-radius:var(--rs);padding:7px 11px;font-size:12px;color:var(--acc);font-weight:700;cursor:pointer;transition:all .2s">
+        ✏️ Edit Profile
+      </button>
+      <button id="btn-signout"
+        style="width:100%;margin-top:4px;display:flex;align-items:center;justify-content:center;gap:6px;background:none;border:1px solid var(--border);border-radius:var(--rs);padding:6px 11px;font-size:11.5px;color:var(--t3);font-weight:600;cursor:pointer;transition:all .2s" aria-label="Sign out">
+        Sign Out
+      </button>
+
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="main">
+    <div class="topbar" role="banner">
+      <button class="mbtn" id="mbtn" aria-label="Open navigation" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="srch" role="search">
+        <span aria-hidden="true" style="color:var(--t3);font-size:14px">🔍</span>
+        <input type="search" placeholder="Search notes, items, doubts…" id="gsearch"
+               aria-label="Search campus content">
+        <button id="gsearch-clear" aria-label="Clear search"
+          style="background:none;border:none;color:var(--t3);font-size:15px;padding:0 4px;display:none">✕</button>
+      </div>
+      <div class="tbr">
+        <div id="sync-dot" role="status" title="Sync status" aria-label="Sync status indicator" aria-live="polite"></div>
+        <button class="icobtn" id="pwa-install-btn" title="Install App" style="display:none" aria-label="Install CampusNest app">📲</button>
+        <button class="icobtn" id="btn-fullscreen" onclick="toggleMobileFullscreen()" title="Full Screen" aria-label="Toggle full screen">⛶</button>
+        <button class="icobtn" id="btn-theme" aria-label="Toggle dark/light mode">🌙</button>
+        <button class="icobtn" id="btn-notif" aria-label="Notifications">
+          🔔<span class="ndot" id="ndot" aria-hidden="true"></span>
+        </button>
+        <div class="av" id="hdr-av" role="button" tabindex="0" aria-label="View profile"
+             style="width:34px;height:34px;font-size:12px;background:var(--acc)">?</div>
+      </div>
+    </div>
+
+    <!-- Pull-to-refresh indicator -->
+    <div id="ptr-indicator" role="status" aria-live="polite"
+      style="display:none;align-items:center;justify-content:center;gap:8px;padding:10px;font-size:12.5px;font-weight:600;color:var(--acc);background:var(--bg2);border-bottom:1px solid var(--border)">
+      <span id="ptr-icon" aria-hidden="true" style="font-size:18px;transition:transform .3s">↓</span>
+      <span id="ptr-label">Pull to refresh</span>
+    </div>
+
+    <main class="content" id="content" aria-label="Main content">
+
+      <!-- FEED -->
+      <div class="view on" id="view-feed" role="feed" aria-label="Community Feed">
+        <div class="ph">
+          <div><div class="ph-t">Community Feed</div><div class="ph-s">Everything on campus</div></div>
+          <button class="btn pri" data-action="open-post">✏️ Post</button>
+        </div>
+        <div id="inline-welcome-slot"></div>
+        <div class="quick-composer" id="feed-quick-composer">
+          <button type="button" class="qc-prompt" data-action="open-post">What's happening on campus? Share a post…</button>
+          <div class="qc-actions">
+            <button type="button" class="qc-btn" data-action="open-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4.5A1.5 1.5 0 0 1 5.5 3H10a3 3 0 0 1 3 3v14a2.5 2.5 0 0 0-2.5-2.5H4z"/><path d="M20 4.5A1.5 1.5 0 0 0 18.5 3H14a3 3 0 0 0-3 3v14a2.5 2.5 0 0 1 2.5-2.5H20z"/></svg><span>Upload Note</span></button>
+            <button type="button" class="qc-btn" data-action="open-doubt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.5.4.8 1 .9 1.6l.1.6h5.2l.1-.6c.1-.6.4-1.2.9-1.6A6 6 0 0 0 12 3z"/></svg><span>Ask Doubt</span></button>
+            <button type="button" class="qc-btn" data-action="open-market"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l-1.2 11.2A2 2 0 0 1 16.8 21H7.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>List Item</span></button>
+          </div>
+        </div>
+        <div class="sg" id="feed-stats" aria-label="Feed statistics"></div>
+        <div class="tabs" role="tablist" aria-label="Filter feed">
+          <button class="tab on" role="tab" aria-selected="true" data-tab-group="feed-filter" data-tab-value="all">All</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="feed-filter" data-tab-value="trending">🔥 Trending</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="feed-filter" data-tab-value="notes">📚 Notes</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="feed-filter" data-tab-value="market">🛍️ Items</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="feed-filter" data-tab-value="doubts">💡 Doubts</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="feed-filter" data-tab-value="mine">👤 Mine</button>
+        </div>
+        <div id="feed-list"></div>
+      </div>
+
+      <!-- NOTES -->
+      <div class="view" id="view-notes" aria-label="Notes and Resources">
+        <div class="ph">
+          <div><div class="ph-t">Notes &amp; Resources</div><div class="ph-s">Academic materials from students</div></div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <button class="btn sec" data-action="open-note-req">📋 Request Notes</button>
+            <button class="btn pri" data-action="open-note">+ Share Resource</button>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter notes" style="margin-bottom:12px">
+          <button class="tab on" role="tab" aria-selected="true" data-tab-group="notes-filter" data-tab-value="all">All</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="notes-filter" data-tab-value="Sem 1">Sem 1</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="notes-filter" data-tab-value="Sem 2">Sem 2</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="notes-filter" data-tab-value="Sem 3">Sem 3</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="notes-filter" data-tab-value="Sem 4">Sem 4</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="notes-filter" data-tab-value="Sem 5">Sem 5</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="notes-filter" data-tab-value="Sem 6">Sem 6</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="notes-filter" data-tab-value="Sem 7">Sem 7</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="notes-filter" data-tab-value="Sem 8">Sem 8</button>
+        </div>
+        <div class="chips" id="notes-chips" aria-label="Filter by subject"></div>
+        <div id="notes-list"></div>
+      </div>
+
+      <!-- MARKET -->
+      <div class="view" id="view-market" aria-label="Borrow and Lend">
+        <div class="ph">
+          <div><div class="ph-t">Borrow &amp; Lend</div><div class="ph-s">Campus item sharing</div></div>
+          <button class="btn pri" data-action="open-market">+ List Item</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter items">
+          <button class="tab on" role="tab" aria-selected="true" data-tab-group="mkt-filter" data-tab-value="all">All</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="mkt-filter" data-tab-value="available">✓ Available</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="mkt-filter" data-tab-value="mine">Mine</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="mkt-filter" data-tab-value="giveaway">🎁 Giveaway</button>
+        </div>
+        <div class="chips" id="mkt-cat-chips" style="margin-bottom:12px" role="group" aria-label="Filter by category">
+          <!-- filled from the categories students actually use -->
+          <button class="chip on" data-tab-group="mkt-filter" data-tab-value="all">All categories</button>
+        </div>
+        <div class="ig" id="mkt-grid"></div>
+      </div>
+
+      <!-- DOUBTS -->
+      <div class="view" id="view-doubts" aria-label="Doubt Discussion">
+        <div class="ph">
+          <div><div class="ph-t">Doubt Discussion</div><div class="ph-s">Ask &amp; answer academic questions</div></div>
+          <button class="btn pri" data-action="open-doubt">+ Ask Doubt</button>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Filter doubts">
+          <button class="tab on" role="tab" aria-selected="true" data-tab-group="doubt-filter" data-tab-value="all">All</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="doubt-filter" data-tab-value="open">Open</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="doubt-filter" data-tab-value="solved">✓ Solved</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="doubt-filter" data-tab-value="mine">Mine</button>
+        </div>
+        <div class="chips" id="doubt-subj-chips" style="margin-bottom:10px" role="group" aria-label="Filter by subject">
+          <!-- filled from the subjects students actually used -->
+          <button class="chip on" data-tab-group="doubt-subj" data-tab-value="all">All subjects</button>
+        </div>
+        <div id="doubts-list"></div>
+      </div>
+
+      <!-- CHAT -->
+      <div class="view" id="view-chat" aria-label="Messages">
+        <div class="ph">
+          <div><div class="ph-t">Messages</div><div class="ph-s">Secure chat with verified peers</div></div>
+          <div style="display:flex;gap:7px">
+            <button class="btn sec" data-action="open-modal" data-modal="modal-group">👥 New Group</button>
+            <button class="btn sec" id="btn-new-chat">✏️ New Chat</button>
+          </div>
+        </div>
+        <div class="chat-grid" id="chat-grid">
+          <div class="chat-pane" aria-label="Conversations list">
+            <div style="padding:9px;border-bottom:1px solid var(--border);display:flex;gap:6px">
+              <label for="chat-search" class="visually-hidden">Search conversations</label>
+              <input class="fi" placeholder="Search conversations or users…"
+                     style="font-size:12.5px;padding:7px 11px;flex:1" id="chat-search"
+                     type="search" autocomplete="off" aria-label="Search chats">
+              <button class="btn sec sm" id="btn-chat-search-clear" aria-label="Clear search" style="padding:7px 10px">✕</button>
+            </div>
+            <div style="flex:1;overflow-y:auto;padding:5px" id="chat-list" role="list"></div>
+          </div>
+          <div class="chat-pane" aria-label="Chat window">
+            <button id="chat-back-btn" class="btn sec sm" style="display:none;margin-right:6px" onclick="closeChatMobile()">←</button>
+          <div id="chat-hdr" style="padding:11px 15px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:9px;min-height:56px">
+              <span style="color:var(--t3);font-size:13px">Select a conversation</span>
+            </div>
+            <div id="chat-msgs" style="flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px" aria-live="polite" aria-label="Messages">
+              <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--t3);gap:10px;padding:40px">
+                <div style="font-size:44px" aria-hidden="true">💬</div>
+                <div style="font-size:14px;font-weight:600">Select a conversation</div>
+                <div style="font-size:12px;text-align:center">Choose from the left or start a new chat</div>
+              </div>
+            </div>
+            <div id="typing-bar" role="status" aria-live="polite"
+              style="padding:4px 15px;font-size:12px;color:var(--t3);display:none;align-items:center;gap:6px">
+              <div class="typing-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <span id="typing-name">typing…</span>
+            </div>
+            <div style="padding:9px;border-top:1px solid var(--border);display:flex;gap:7px;align-items:center">
+              <label title="Send image" style="cursor:pointer;padding:8px 10px;border:1px solid var(--border);border-radius:var(--rs);background:rgba(255,255,255,.04);color:var(--t2);font-size:15px;display:flex;align-items:center" id="chat-img-btn" aria-label="Attach image">
+                📎<input type="file" id="chat-img-input" accept="image/*" style="display:none" aria-label="Attach image">
+              </label>
+              <label for="chat-input" class="visually-hidden">Type a message</label>
+              <input class="fi" style="flex:1;padding:8px 12px;font-size:13px"
+                     placeholder="Type a message… (Enter to send)"
+                     id="chat-input" maxlength="2000">
+              <button class="btn pri" id="chat-send-btn" aria-label="Send message" style="padding:8px 13px">➤</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NOTIFICATIONS -->
+      <div class="view" id="view-notifs" aria-label="Notifications">
+        <div class="ph">
+          <div>
+            <div class="ph-t">Notifications</div>
+            <div class="ph-s" id="notifs-count" aria-live="polite"></div>
+          </div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <button class="btn sec" id="btn-readall" style="display:none" onclick="markAllRead()">✓ Read All</button>
+            <button class="btn red" id="btn-delall" style="display:none" onclick="deleteAllNotifs()">🗑 Delete All</button>
+          </div>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden"
+             id="notifs-list" role="list" aria-label="Notification items"></div>
+      </div>
+
+      <!-- PROFILE -->
+      <div class="view" id="view-profile" aria-label="Your Profile">
+        <div id="profile-content"></div>
+        <div class="card" id="profile-rate-card" style="margin-top:14px">
+          <div class="rc-card-h">💬 Rate CampusNest</div>
+          <div id="profile-feedback-widget"></div>
+        </div>
+        <div id="saved-list" style="display:none"></div>
+      </div>
+
+      <!-- LEADERBOARD -->
+      <div class="view" id="view-leaderboard" aria-label="Leaderboard">
+        <div class="ph">
+          <div><div class="ph-t">🏆 Leaderboard</div><div class="ph-s">Weekly XP rankings — resets every Monday</div></div>
+        </div>
+        <div id="lb-wheel-banner" role="button" tabindex="0" aria-label="Spin Lucky XP Wheel" onclick="openLuckyWheel()"
+          style="margin-bottom:12px;padding:14px 18px;border-radius:var(--r);border:1px solid rgba(var(--gold-rgb),0.3);background:linear-gradient(135deg,rgba(var(--acc-rgb),0.12),rgba(var(--gold-rgb),0.1));cursor:pointer;display:flex;align-items:center;gap:14px;transition:all .2s">
+          <div style="font-size:36px;flex-shrink:0;animation:wheelBounce 2.8s ease-in-out infinite" aria-hidden="true">🎡</div>
+          <div style="flex:1;min-width:0">
+            <div style="font-size:14px;font-weight:800;color:var(--t1);margin-bottom:2px">Lucky XP Wheel</div>
+            <div style="font-size:12px;color:var(--t2)" id="lb-wheel-sub">Spin once a day — win up to 100 XP!</div>
+          </div>
+          <div id="lb-wheel-cta" onclick="openLuckyWheel()" style="flex-shrink:0;padding:8px 14px;border-radius:10px;background:linear-gradient(135deg,var(--acc),var(--acc3));color:#fff;font-size:12px;font-weight:800;white-space:nowrap">Spin Now!</div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button class="tab on" role="tab" aria-selected="true" data-tab-group="lb-filter" data-tab-value="weekly">This Week</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="lb-filter" data-tab-value="alltime">All Time</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="lb-filter" data-tab-value="dept">By Department</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="lb-filter" data-tab-value="history">Past Weeks</button>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow:hidden" id="lb-list"></div>
+      </div>
+
+      <!-- NOTES REQUESTS -->
+      <div class="view" id="view-notereqs" aria-label="Notes Requests">
+        <div class="ph">
+          <div><div class="ph-t">📋 Notes Requests</div><div class="ph-s">Help classmates find what they need</div></div>
+          <button class="btn pri" data-action="open-modal" data-modal="modal-notereq">+ Request Notes</button>
+        </div>
+        <div id="notereqs-list"></div>
+      </div>
+
+      <!-- ADMIN -->
+      <div class="view" id="view-admin" aria-label="Admin Panel">
+        <div class="ph">
+          <div><div class="ph-t">Admin Panel</div><div class="ph-s">Manage users, content &amp; reports</div></div>
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap">
+            <button class="btn pri" id="btn-announce">📢 Announce</button>
+            <button class="btn sec" id="btn-export-csv">⬇ Export CSV</button>
+            <span class="tag tr" style="padding:5px 13px;font-size:12px">🔒 Admin Only</span>
+          </div>
+        </div>
+        <div class="sg" id="admin-stats"></div>
+        <div id="admin-trend-chart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:14px;margin-bottom:14px;display:none"></div>
+        <div class="tabs" role="tablist">
+          <button class="tab on" role="tab" aria-selected="true" data-tab-group="admin-tab" data-tab-value="pending">⏳ Pending (<span id="cnt-pending">0</span>)</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="admin-tab" data-tab-value="users">All Users</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="admin-tab" data-tab-value="reports">🚨 Reports (<span id="cnt-reports">0</span>)</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="admin-tab" data-tab-value="reviews">⭐ Reviews</button>
+          <button class="tab" role="tab" aria-selected="false" data-tab-group="admin-tab" data-tab-value="modqueue">🛡️ Mod Queue</button>
+        </div>
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--r);overflow-x:auto">
+          <table class="at" id="admin-table"><tbody></tbody></table>
+        </div>
+        <div id="admin-dupes" style="margin-top:14px"></div>
+        <div id="admin-audit" style="margin-top:14px"></div>
+      </div>
+
+      <!-- TIMETABLE (image boards managed by admins) -->
+      <div class="view" id="view-timetable" aria-label="Timetable">
+        <div class="ph">
+          <div><div class="ph-t">📅 Timetable</div><div class="ph-s" id="tt-ph-sub">Section schedules</div></div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap;align-items:center">
+            <button class="btn sec" id="tt-admin-manage" style="display:none" onclick="openTTManage()">⚙️ Manage Sections</button>
+          </div>
+        </div>
+        <div style="margin-bottom:12px">
+          <div class="tabs" id="tt-tabs" style="overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none"></div>
+        </div>
+        <div id="tt-section-header"></div>
+        <div id="tt-board" class="tt-board"></div>
+      </div>
+
+    </main><!-- /content -->
+  </div><!-- /main -->
+
+  <!-- RIGHT COLUMN -->
+  <aside class="rcol" aria-label="Campus sidebar">
+    <div class="rc-card">
+      <div class="rc-me">
+        <div class="rc-me-av" id="rc-me-av" aria-hidden="true">?</div>
+        <div style="flex:1;min-width:0">
+          <div class="rc-me-name" id="rc-me-name">—</div>
+          <div class="rc-me-meta" id="rc-me-meta">—</div>
+        </div>
+        <span class="rc-lvl" id="rc-me-lvl">Lv 1</span>
+      </div>
+    </div>
+    <div class="rc-card">
+      <div class="rc-card-h"><span class="rc-live-dot" aria-hidden="true"></span> Campus Now</div>
+      <div id="rc-online" style="font-size:12.5px;color:var(--t2);margin-top:7px" aria-live="polite">Loading…</div>
+    </div>
+    <div class="rc-card">
+      <div class="rc-card-h">🔥 Daily Streak</div>
+      <div id="rc-streak" style="font-size:12.5px;color:var(--t2);margin-top:8px"></div>
+    </div>
+    <div class="rc-card">
+      <div class="rc-card-h">⚡ Your XP</div>
+      <div id="rc-xp" style="margin-top:7px"></div>
+    </div>
+    <div class="rc-card">
+      <div class="rc-card-h">🏆 Top This Week</div>
+      <div id="rc-lb" style="margin-top:5px"></div>
+    </div>
+    <div class="rc-card">
+      <div class="rc-card-h">💬 Rate CampusNest</div>
+      <div id="rc-feedback-widget">
+        <div style="font-size:12px;color:var(--t2);margin:6px 0 9px;line-height:1.5">How's your experience?</div>
+      </div>
+    </div>
+    <div class="rc-foot">CampusNest v1.0 · build for KMCE Students</div>
+  </aside>
+
+</div><!-- /appPage -->
+
+<!-- CREDIT FOOTER -->
+<div id="credit-footer" aria-hidden="true">
+  developed by <b>Vijval Goud</b>
+</div>
+
+<!-- MOBILE BOTTOM NAV -->
+<!-- mobile bottom nav removed: the sidebar (hamburger) is the only nav on phones -->
+
+<!-- collections view -->
+<div id="collections-content" style="display:none"></div>
+
+<!-- MODALS OVERLAY (populated by JS — modals are injected here) -->
+<div class="ovl" id="ovl" role="dialog" aria-modal="true" aria-label="Modal dialog">
+  <!-- Modal content injected by JS renderModal() calls -->
+
+  <!-- ══ MODAL: POST ══ -->
+  <div class="modal" id="modal-post" style="display:none">
+    <div class="mhdr"><div class="mtitle">📢 Create Post</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div class="fg"><label class="fl">Title</label><input class="fi" id="pm-title" placeholder="What's on your mind?" maxlength="200" required aria-label="Post title"></div>
+    <div class="fg"><label class="fl">Content</label><textarea class="fi" id="pm-body" placeholder="Add more details…" maxlength="2000" style="min-height:100px;resize:none" required></textarea></div>
+    <div class="fg"><label class="fl">Tags (comma separated)</label><input class="fi" id="pm-tags" placeholder="e.g. exam, help, fun" aria-label="Post tags"></div>
+    <div class="fg">
+      <label class="fl">Image (optional)</label>
+      <label class="fdrop" style="cursor:pointer" id="pm-img-lbl">📷 Click to attach an image (optional)
+        <input type="file" id="pm-img-file" accept="image/*" onchange="previewPostImg(this)" aria-label="Attach image">
+      </label>
+      <img id="pm-img-preview" src="" alt="Selected photo preview" style="display:none;max-height:180px;border-radius:var(--rs);margin-top:8px;width:100%;object-fit:cover">
+    </div>
+    <label style="display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--t2);margin-bottom:14px;cursor:pointer">
+      <input type="checkbox" id="pm-anon" style="accent-color:var(--acc)" aria-label="Post anonymously"> Post anonymously
+    </label>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="submitPost()">Post →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: NOTE ══ -->
+  <div class="modal" id="modal-note" style="display:none">
+    <div class="mhdr"><div class="mtitle">📚 Share a resource</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+
+    <div class="fg"><label class="fl" for="nm-title">Title <span class="req">*</span></label>
+      <input class="fi" id="nm-title" placeholder="e.g. OS Unit 3 — deadlocks" maxlength="120" aria-label="Resource title"></div>
+
+    <div class="mgrid">
+      <div class="fg"><label class="fl" for="nm-subj">Subject</label>
+        <input class="fi" id="nm-subj" list="dl-subjects" placeholder="e.g. Operating Systems" aria-label="Subject">
+        <datalist id="dl-subjects"></datalist></div>
+      <div class="fg"><label class="fl" for="nm-sem">Semester</label>
+        <input class="fi" id="nm-sem" placeholder="e.g. Sem 4 (optional)" aria-label="Semester"></div>
+    </div>
+
+    <div class="fg"><label class="fl" for="nm-type">Type</label>
+      <input class="fi" id="nm-type" list="dl-note-types" placeholder="Notes, PYQ, Assignment…" aria-label="Type">
+      <datalist id="dl-note-types">
+        <option>Notes</option><option>PYQ</option><option>Assignment</option><option>Slides</option><option>Lab Manual</option>
+      </datalist></div>
+
+    <div class="fg">
+      <label class="fl">File <span class="opt">up to 2 MB</span></label>
+      <label class="fdrop" id="nm-drop">
+        <input type="file" id="nm-file" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.png,.jpg,.jpeg,.zip" aria-label="Upload file" onchange="noteFileChosen(this)">
+        <span class="fdrop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5 12.3 19a4.5 4.5 0 0 1-6.4-6.4l8-8a3 3 0 0 1 4.3 4.3l-8 8a1.5 1.5 0 0 1-2.1-2.1l7.3-7.3"/></svg></span>
+        <span id="nm-file-lbl">Choose a file — PDF, image or ZIP</span>
+        <span class="fdrop-sub" id="nm-file-sub">Nothing selected yet</span>
+      </label>
+      <div class="fstatus" id="nm-file-status" hidden></div>
+    </div>
+
+    <div class="or"><span>or share a link</span></div>
+
+    <div class="fg">
+      <label class="fl" for="nm-link">Google Drive / OneDrive link</label>
+      <input class="fi" id="nm-link" placeholder="https://drive.google.com/…" inputmode="url" aria-label="Link to the file">
+      <div class="fi-hint">Best for big files — a 20 MB PDF stays on Drive, students open it there.</div>
+    </div>
+
+    <div class="mfoot">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" id="nm-submit" onclick="submitNote()">Share +25 XP</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: ITEM ══ -->
+  <div class="modal" id="modal-item" style="display:none">
+    <div class="mhdr"><div class="mtitle">🛍️ List an item</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+
+    <div class="fg"><label class="fl" for="im-name">Item name <span class="req">*</span></label>
+      <input class="fi" id="im-name" placeholder="e.g. Engineering Drawing Set" aria-label="Item name"></div>
+
+    <div class="mgrid">
+      <div class="fg"><label class="fl" for="im-cat">Category</label>
+        <input class="fi" id="im-cat" list="dl-item-cats" placeholder="e.g. Books" aria-label="Category">
+        <datalist id="dl-item-cats">
+          <option>Books</option><option>Electronics</option><option>Lab Equipment</option><option>Sports</option><option>Stationery</option>
+        </datalist></div>
+      <div class="fg"><label class="fl" for="im-cond">Condition</label>
+        <select class="fi" id="im-cond"><option>Like New</option><option>Good</option><option>Fair</option></select></div>
+    </div>
+
+    <div class="mgrid">
+      <div class="fg"><label class="fl" for="im-type">Listing type</label>
+        <select class="fi" id="im-type" onchange="document.getElementById('im-price-wrap').style.display=this.value!=='lend'?'block':'none'">
+          <option value="lend">Lend (free borrow)</option>
+          <option value="sell">Sell</option>
+          <option value="rent">Rent</option>
+          <option value="giveaway">Giveaway (free keep)</option>
+        </select></div>
+      <div class="fg" id="im-price-wrap" style="display:none"><label class="fl" for="im-price">Price (₹)</label>
+        <input class="fi" id="im-price" placeholder="e.g. 150" type="number" min="0" step="1" aria-label="Item price"></div>
+    </div>
+
+    <div class="mgrid">
+      <div class="fg"><label class="fl" for="im-ret">Return in</label>
+        <select class="fi" id="im-ret"><option>3 days</option><option>1 week</option><option>2 weeks</option><option>1 month</option></select></div>
+      <div class="fg"><label class="fl" for="im-loc">Location</label>
+        <input class="fi" id="im-loc" placeholder="Hostel Block B, Room 204" aria-label="Pickup location"></div>
+    </div>
+
+    <div class="fg"><label class="fl" for="im-desc">Description <span class="opt">optional</span></label>
+      <textarea class="fi" id="im-desc" placeholder="Anything the borrower should know…" style="min-height:70px;resize:none"></textarea></div>
+
+    <div class="mfoot">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="submitItem()">List item</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: DOUBT ══ -->
+  <div class="modal" id="modal-doubt" style="display:none">
+    <div class="mhdr"><div class="mtitle">💡 Ask a doubt</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+
+    <div class="fg"><label class="fl" for="dm-title">Question <span class="req">*</span></label>
+      <input class="fi" id="dm-title" placeholder="e.g. How does binary search handle duplicates?" maxlength="120" aria-label="Question title"></div>
+
+    <div class="fg"><label class="fl" for="dm-body">Details <span class="req">*</span></label>
+      <textarea class="fi" id="dm-body" placeholder="Add context, code or the error you're seeing…" maxlength="2000" style="min-height:100px;resize:none" aria-label="Question details"></textarea></div>
+
+    <div class="mgrid">
+      <div class="fg"><label class="fl" for="dm-subj">Subject</label>
+        <input class="fi" id="dm-subj" list="dl-subjects-2" placeholder="e.g. DSA" aria-label="Subject">
+        <datalist id="dl-subjects-2"></datalist></div>
+      <div class="fg"><label class="fl" for="dm-urg">Urgency</label>
+        <select class="fi" id="dm-urg"><option value="normal">Normal</option><option value="urgent">🔥 Urgent</option><option value="exam">😱 Exam!</option></select></div>
+    </div>
+
+    <div class="fg"><label class="fl" for="dm-tags">Tags <span class="opt">comma separated</span></label>
+      <input class="fi" id="dm-tags" placeholder="arrays, recursion" aria-label="Tags"></div>
+
+    <div class="mfoot">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="submitDoubt()">Ask +5 XP</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: BORROW ══ -->
+  <div class="modal" id="modal-borrow" style="display:none">
+    <div class="mhdr"><div class="mtitle">📦 Request to Borrow</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div id="borrow-preview" style="background:var(--bg2);border-radius:var(--rs);padding:12px;margin-bottom:14px;font-size:13px"></div>
+    <div class="fg"><label class="fl">Your Message</label><textarea class="fi" id="borrow-msg" placeholder="Hi! I'd like to borrow this for…" style="min-height:80px;resize:none"></textarea></div>
+    <div class="fg"><label class="fl">Duration Needed</label>
+      <select class="fi" id="borrow-dur"><option>3 days</option><option>1 week</option><option>2 weeks</option><option>1 month</option></select>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="confirmBorrow()">Send Request →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: USER PROFILE ══ -->
+  <div class="modal" id="modal-user" style="display:none;max-width:500px;padding:20px">
+    <div id="modal-user-body"></div>
+  </div>
+
+  <!-- ══ MODAL: LEGAL (privacy / terms) ══ -->
+  <div class="modal" id="modal-legal" style="display:none">
+    <div class="mhdr"><div class="mtitle" id="legal-title">Privacy Policy</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div id="legal-body" style="font-size:12.5px;line-height:1.65;color:var(--t2);max-height:62vh;overflow-y:auto;padding-right:4px"></div>
+    <button class="btnfull" style="margin-top:14px" onclick="closeModal()">Close</button>
+  </div>
+
+  <!-- ══ MODAL: FEEDBACK ══ -->
+  <div class="modal" id="modal-feedback" style="display:none">
+    <div class="mhdr"><div class="mtitle">⭐ Rate CampusNest</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div style="display:flex;justify-content:center;gap:8px;margin:16px 0" id="star-rating">
+      <span class="star" onclick="setRating(1)" style="font-size:28px;cursor:pointer;opacity:.3">⭐</span>
+      <span class="star" onclick="setRating(2)" style="font-size:28px;cursor:pointer;opacity:.3">⭐</span>
+      <span class="star" onclick="setRating(3)" style="font-size:28px;cursor:pointer;opacity:.3">⭐</span>
+      <span class="star" onclick="setRating(4)" style="font-size:28px;cursor:pointer;opacity:.3">⭐</span>
+      <span class="star" onclick="setRating(5)" style="font-size:28px;cursor:pointer;opacity:.3">⭐</span>
+    </div>
+    <div id="star-label" style="text-align:center;font-size:13px;font-weight:600;color:var(--acc);min-height:20px;margin-bottom:12px"></div>
+    <div class="fg"><textarea class="fi" id="fb-text" placeholder="Tell us more (optional)…" style="min-height:80px;resize:none"></textarea></div>
+    <button class="btnfull" onclick="submitFeedback()">Submit Feedback</button>
+  </div>
+
+  <!-- ══ MODAL: EDIT PROFILE ══ -->
+  <div class="modal" id="modal-edit-profile" style="display:none">
+    <div class="mhdr"><div class="mtitle">✏️ Edit Profile</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div style="display:flex;gap:14px;margin-bottom:16px;align-items:flex-end">
+      <div>
+        <div class="av" id="ep-av-preview" style="width:72px;height:72px;font-size:24px;overflow:hidden;cursor:pointer" onclick="this.nextElementSibling.click()"></div>
+        <label style="display:none"><input type="file" accept="image/*" onchange="epPreviewAvatar(this)"></label>
+        <div style="display:flex;gap:4px;margin-top:6px">
+          <button class="btn sec sm" onclick="this.parentElement.previousElementSibling.click()">📷 Change</button>
+          <button class="btn sm" onclick="epRemoveAvatar()" style="border-color:rgba(255,60,80,.3);color:#ff8096">Remove</button>
+        </div>
+      </div>
+      <div style="flex:1">
+        <div style="font-size:11px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px">Banner</div>
+        <div id="ep-banner-preview" style="height:64px;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:var(--rs);position:relative;overflow:hidden;cursor:pointer" onclick="this.nextElementSibling.click()"></div>
+        <label style="display:none"><input type="file" accept="image/*" onchange="epPreviewBanner(this)"></label>
+        <div style="display:flex;gap:4px;margin-top:6px">
+          <button class="btn sec sm" onclick="this.parentElement.previousElementSibling.click()">📷 Change</button>
+          <button class="btn sm" onclick="epRemoveBanner()" style="border-color:rgba(255,60,80,.3);color:#ff8096">Remove</button>
+        </div>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl" for="ep-name">Display Name</label>
+      <input class="fi" id="ep-name" maxlength="40" placeholder="Your name" autocomplete="name" aria-describedby="ep-name-hint">
+      <div class="fi-hint" id="ep-name-hint">You can change your name anytime. Academic details are locked — ask an admin.</div>
+    </div>
+    <div class="fg">
+      <label class="fl">Bio <span id="ep-bio-count" style="font-weight:400;color:var(--t3)">200</span> left</label>
+      <textarea class="fi" id="ep-bio" maxlength="200" placeholder="Tell your campus about yourself…" style="min-height:80px;resize:none"></textarea>
+    </div>
+    <div style="height:1px;background:var(--border);margin:16px 0"></div>
+    <div style="font-size:12px;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px">Change Password (optional)</div>
+    <div class="fg"><label class="fl">Current Password</label><div style="position:relative"><input class="fi" type="password" id="ep-old-pass" autocomplete="current-password" aria-label="Current password"> <button type="button" tabindex="-1" onclick="var i=document.getElementById('ep-old-pass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;line-height:1">👁</button></div></div>
+    <div class="fg">
+      <label class="fl">New Password</label>
+      <div style="position:relative"><input class="fi" type="password" id="ep-new-pass" autocomplete="new-password" aria-label="New password"> <button type="button" tabindex="-1" onclick="var i=document.getElementById('ep-new-pass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;line-height:1">👁</button></div>
+      <div style="height:4px;background:var(--border);border-radius:99px;margin-top:6px;overflow:hidden"><div id="ep-pass-strength" style="height:100%;width:0%;border-radius:99px;transition:all .3s"></div></div>
+      <div id="ep-pass-hint" style="font-size:11px;margin-top:3px"></div>
+    </div>
+    <div class="fg"><label class="fl">Confirm New Password</label><div style="position:relative"><input class="fi" type="password" id="ep-cnf-pass" autocomplete="new-password" aria-label="Confirm new password"> <button type="button" tabindex="-1" onclick="var i=document.getElementById('ep-cnf-pass');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;line-height:1">👁</button></div></div>
+    <div class="errbx" id="ep-err" style="display:none"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" id="ep-save-btn" onclick="saveEditProfile()">Save Changes</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: CHANGE PASSWORD ══ -->
+  <div class="modal" id="modal-chpass" style="display:none">
+    <div class="mhdr"><div class="mtitle">🔑 Change Password</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div class="fg"><label class="fl">Current Password</label><div style="position:relative"><div style="position:relative"><input class="fi" type="password" id="cp-old" autocomplete="current-password" style="padding-right:40px" aria-label="Current password"> <button type="button" tabindex="-1" onclick="var i=document.getElementById('cp-old');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;line-height:1">👁</button></div><button type="button" onclick="var i=document.getElementById('cp-old');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:14px;color:var(--t3)" aria-label="Toggle">👁</button></div></div>
+    <div class="fg"><label class="fl">New Password (min 8 chars)</label><div style="position:relative"><input class="fi" type="password" id="cp-new" autocomplete="new-password" required aria-label="New password"> <button type="button" tabindex="-1" onclick="var i=document.getElementById('cp-new');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;line-height:1">👁</button></div></div>
+    <div class="fg"><label class="fl">Confirm New Password</label><div style="position:relative"><input class="fi" type="password" id="cp-cnf" autocomplete="new-password" required aria-label="Confirm new password"> <button type="button" tabindex="-1" onclick="var i=document.getElementById('cp-cnf');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;line-height:1">👁</button></div></div>
+    <div class="errbx" id="cp-err" style="display:none"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="submitChangePass()">Update Password →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: XP GIFT ══ -->
+  <div class="modal" id="modal-xpgift" style="display:none">
+    <div class="mhdr"><div class="mtitle">🎁 Gift XP</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div id="xpgift-target" style="font-size:13px;color:var(--t2);margin-bottom:14px"></div>
+    <div class="fg"><label class="fl">Amount to Gift</label>
+      <select class="fi" id="xpgift-amt">
+        <option value="5">5 XP</option><option value="10">10 XP</option>
+        <option value="25" selected>25 XP</option><option value="50">50 XP</option><option value="100">100 XP</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Message (optional)</label><input class="fi" id="xpgift-msg" placeholder="Great work! 🎉" aria-label="Custom message"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="confirmXpGift()">Gift XP 🎁 →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: ADMIN DM ══ -->
+  <div class="modal" id="modal-admindm" style="display:none">
+    <div class="mhdr"><div class="mtitle">📩 Admin Message</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div id="admindm-target" style="font-size:13px;color:var(--t2);margin-bottom:14px"></div>
+    <div class="fg"><label class="fl">Message</label><textarea class="fi" id="admindm-body" placeholder="Write your message…" style="min-height:100px;resize:none"></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="sendAdminDm()">Send →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: ADMIN XP GRANT ══ -->
+  <div class="modal" id="modal-admin-xp" style="display:none">
+    <div class="mhdr"><div class="mtitle">⚡ XP Manager</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div id="admin-xp-target" style="font-size:13px;color:var(--t2);margin-bottom:14px"></div>
+    <!-- Quick preset buttons -->
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
+      <span style="font-size:11px;color:var(--t3);align-self:center;margin-right:2px">Quick:</span>
+      <button class="btn sm" style="border-color:rgba(var(--grn-rgb),.35);color:var(--grn)" onclick="document.getElementById('admin-xp-amt').value=10">+10</button>
+      <button class="btn sm" style="border-color:rgba(var(--grn-rgb),.35);color:var(--grn)" onclick="document.getElementById('admin-xp-amt').value=25">+25</button>
+      <button class="btn sm" style="border-color:rgba(var(--grn-rgb),.35);color:var(--grn)" onclick="document.getElementById('admin-xp-amt').value=50">+50</button>
+      <button class="btn sm" style="border-color:rgba(var(--grn-rgb),.35);color:var(--grn)" onclick="document.getElementById('admin-xp-amt').value=100">+100</button>
+      <button class="btn sm" style="border-color:rgba(255,60,80,.35);color:#ff8096" onclick="document.getElementById('admin-xp-amt').value=-10">−10</button>
+      <button class="btn sm" style="border-color:rgba(255,60,80,.35);color:#ff8096" onclick="document.getElementById('admin-xp-amt').value=-25">−25</button>
+      <button class="btn sm" style="border-color:rgba(255,60,80,.35);color:#ff8096" onclick="document.getElementById('admin-xp-amt').value=-50">−50</button>
+    </div>
+    <div class="fg"><label class="fl">Amount <span style="color:var(--grn)">positive = grant</span> · <span style="color:#ff8096">negative = remove</span></label><input class="fi" type="number" id="admin-xp-amt" value="50" min="-9999" max="9999" required step="1" aria-label="XP amount"></div>
+    <div class="fg"><label class="fl">Reason</label><input class="fi" id="admin-xp-reason" placeholder="e.g. Helping organise event" aria-label="Reason for XP change"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn red" onclick="document.getElementById('admin-xp-amt').value=Math.abs(parseInt(document.getElementById('admin-xp-amt').value)||50)*-1;confirmAdminXpGrant()">📉 Remove XP</button>
+      <button class="btn pri" onclick="document.getElementById('admin-xp-amt').value=Math.abs(parseInt(document.getElementById('admin-xp-amt').value)||50);confirmAdminXpGrant()">⚡ Grant XP</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: COLLECTION ══ -->
+  <div class="modal" id="modal-collection" style="display:none">
+    <div class="mhdr"><div class="mtitle">📂 Save to Collection</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div id="coll-list" style="margin-bottom:14px"></div>
+    <div style="height:1px;background:var(--border);margin-bottom:14px"></div>
+    <div class="fg"><label class="fl">New Collection Name</label><input class="fi" id="coll-new-name" placeholder="e.g. DSA Resources" aria-label="Collection name"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="createAndAddCollection()">Create & Save →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: NOTE REQUEST ══ -->
+  <div class="modal" id="modal-notereq" style="display:none">
+    <div class="mhdr"><div class="mtitle">📋 Request Notes</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div class="fg"><label class="fl">What do you need?</label><input class="fi" id="nr-title" placeholder="e.g. OS Unit 5 notes" maxlength="120" required aria-label="Note request title"></div>
+    <div class="fg"><label class="fl">Subject</label><input class="fi" id="nr-subj" placeholder="e.g. Operating Systems" required aria-label="Subject"></div>
+    <div class="fg"><label class="fl">Semester</label>
+      <select class="fi" id="nr-sem">
+        <option>Sem 1</option><option>Sem 2</option><option>Sem 3</option><option value="Sem 4" selected>Sem 4</option>
+        <option>Sem 5</option><option>Sem 6</option><option>Sem 7</option><option>Sem 8</option>
+      </select>
+    </div>
+    <div class="fg"><label class="fl">Details (optional)</label><textarea class="fi" id="nr-body" placeholder="Any specific chapters or topics?" style="min-height:70px;resize:none" required></textarea></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="submitNoteRequest()">Post Request →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: POLL ══ -->
+  <div class="modal" id="modal-poll" style="display:none">
+    <div class="mhdr"><div class="mtitle">📊 Create Poll</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div class="fg"><label class="fl">Question</label><input class="fi" id="poll-q" placeholder="Ask anything…" maxlength="200" required aria-label="Poll question"></div>
+    <div id="poll-opts-wrap">
+      <div class="fg"><label class="fl">Option A</label><input class="fi poll-opt" placeholder="Option A"></div>
+      <div class="fg"><label class="fl">Option B</label><input class="fi poll-opt" placeholder="Option B"></div>
+    </div>
+    <button class="btn sec sm" onclick="addPollOption()" style="margin-bottom:14px">+ Add Option (max 4)</button>
+    <div class="fg"><label class="fl">Tags</label><input class="fi" id="poll-tags" placeholder="e.g. fun, class" aria-label="Poll tags"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="submitPoll()">Create Poll →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: SCHEDULE POST ══ -->
+  <div class="modal" id="modal-schedule" style="display:none">
+    <div class="mhdr"><div class="mtitle">⏰ Schedule Post</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div class="fg"><label class="fl">Title</label><input class="fi" id="sch-title" placeholder="Post title" maxlength="120" required aria-label="Scheduled post title"></div>
+    <div class="fg"><label class="fl">Content</label><textarea class="fi" id="sch-body" placeholder="Post content…" maxlength="2000" style="min-height:80px;resize:none"></textarea></div>
+    <div class="fg"><label class="fl">Tags</label><input class="fi" id="sch-tags" placeholder="comma separated" aria-label="Tags"></div>
+    <div class="fg"><label class="fl">Publish At</label><input class="fi" type="datetime-local" id="sch-time" required aria-label="Schedule time"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="submitScheduledPost()">Schedule ⏰ →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: ANNOUNCEMENT ══ -->
+  <div class="modal" id="modal-announcement" style="display:none">
+    <div class="mhdr"><div class="mtitle">📢 Send Announcement</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div class="fg"><label class="fl">Title</label><input class="fi" id="ann-title" placeholder="Announcement title" maxlength="120" required aria-label="Announcement title"></div>
+    <div class="fg"><label class="fl">Message</label><textarea class="fi" id="ann-body" placeholder="What do you want to announce?" maxlength="500" style="min-height:100px;resize:none" required></textarea></div>
+    <div class="fg"><label class="fl">Type</label>
+      <select class="fi" id="ann-type">
+        <option value="info">📢 Info</option><option value="event">🎉 Event</option><option value="warn">⚠️ Warning</option>
+      </select>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="sendAnnouncement()">Send to All →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: GROUP CHAT ══ -->
+  <div class="modal" id="modal-group" style="display:none">
+    <div class="mhdr"><div class="mtitle">👥 New Group Chat</div><button class="xbtn" onclick="closeModal()" aria-label="Close dialog">✕</button></div>
+    <div class="fg"><label class="fl">Group Name</label><input class="fi" id="grp-name" placeholder="e.g. CSM-A Study Group" required aria-label="Group name"></div>
+    <div class="fg"><label class="fl">Add Members</label><input class="fi" id="grp-search" placeholder="Search by name or dept…" oninput="searchGroupMembers(this.value)" aria-label="Search members"></div>
+    <div id="grp-results" style="display:flex;flex-direction:column;gap:6px;max-height:200px;overflow-y:auto;margin-bottom:10px"></div>
+    <div id="grp-selected" style="display:flex;flex-wrap:wrap;gap:6px;min-height:24px;margin-bottom:14px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn sec" onclick="closeModal()">Cancel</button>
+      <button class="btn pri" onclick="createGroupChat()">Create Group →</button>
+    </div>
+  </div>
+
+  <!-- ══ MODAL: APP GUIDE ══ -->
+  <div class="modal" id="modal-app-guide" style="display:none;text-align:center">
+    <div style="font-size:48px;margin-bottom:8px" id="guide-ico">🎉</div>
+    <div style="font-size:18px;font-weight:800;margin-bottom:2px" id="guide-title"></div>
+    <div style="font-size:12px;color:var(--t2);margin-bottom:16px" id="guide-sub"></div>
+    <div id="guide-content" style="text-align:left;margin-bottom:18px"></div>
+    <div id="guide-dots" style="display:flex;justify-content:center;gap:5px;margin-bottom:16px"></div>
+    <div style="font-size:11px;color:var(--t3);margin-bottom:14px" id="guide-counter"></div>
+    <div style="display:flex;gap:8px;justify-content:center">
+      <button class="btn sec" id="guide-back-btn" onclick="guideStep(-1)" style="visibility:hidden">← Back</button>
+      <button class="btn pri" id="guide-next-btn" onclick="guideStep(1)">Next →</button>
+    </div>
+    <button class="btn sec sm" style="margin-top:10px;font-size:11px" onclick="closeGuide()">Skip tour</button>
+  </div>
+
+</div>
+
+<!-- SIGN OUT OVERLAY -->
+<div class="ovl" id="ovl-signout" role="dialog" aria-modal="true" aria-label="Sign out confirmation" style="display:none;z-index:9999;backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(0,0,0,0.82)">
+  <div class="modal" style="max-width:380px;text-align:center">
+    <div style="font-size:48px;margin-bottom:10px" aria-hidden="true">👋</div>
+    <div style="font-size:18px;font-weight:800;margin-bottom:6px">Sign out?</div>
+    <div style="font-size:13px;color:var(--t2);margin-bottom:24px">You'll need to sign in again to access CampusNest.</div>
+    <div style="display:flex;gap:10px;justify-content:center">
+      <button class="btn sec" id="btn-signout-cancel" style="flex:1;max-width:140px">Stay</button>
+      <button class="btn red" id="btn-signout-confirm" style="flex:1;max-width:140px">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<!-- PIN LOCK SCREEN -->
+<div id="pin-lock-screen" role="dialog" aria-modal="true" aria-label="Enter PIN"
+  style="display:none;position:fixed;inset:0;background:var(--bg);z-index:99999;flex-direction:column;align-items:center;justify-content:center;gap:20px">
+  <div style="font-size:48px;margin-bottom:4px" aria-hidden="true">🔐</div>
+  <div style="font-size:20px;font-weight:800">CampusNest</div>
+  <div style="font-size:13px;color:var(--t3)" id="pin-prompt" aria-live="assertive">Enter your PIN</div>
+  <div style="display:flex;gap:12px;margin:4px 0" id="pin-dots" aria-label="PIN entry progress">
+    <div class="pin-dot"></div><div class="pin-dot"></div>
+    <div class="pin-dot"></div><div class="pin-dot"></div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(3,72px);gap:10px" id="pin-keypad" role="group" aria-label="PIN keypad">
+    <button class="pin-key">1</button><button class="pin-key">2</button><button class="pin-key">3</button>
+    <button class="pin-key">4</button><button class="pin-key">5</button><button class="pin-key">6</button>
+    <button class="pin-key">7</button><button class="pin-key">8</button><button class="pin-key">9</button>
+    <button style="visibility:hidden" class="pin-key" aria-hidden="true"></button>
+    <button class="pin-key">0</button>
+    <button class="pin-key" style="font-size:20px" aria-label="Delete">⌫</button>
+  </div>
+  <button id="link-pin-forgot"
+    style="background:none;border:none;color:var(--t3);font-size:12px;cursor:pointer;text-decoration:underline;margin-top:8px">
+    Forgot PIN?
+  </button>
+</div>
+
+<!-- FORGOT PASSWORD OVERLAY -->
+<div class="ovl" id="ovl-forgot" role="dialog" aria-modal="true" aria-label="Reset password" style="display:none;z-index:9999">
+  <div class="modal" style="max-width:420px">
+    <div class="mhdr">
+      <div class="mtitle">🔑 Reset Password</div>
+      <button class="xbtn" data-close="forgot" aria-label="Close">✕</button>
+    </div>
+    <div id="fp-step1">
+      <div style="display:flex;gap:6px;margin-bottom:14px;background:var(--bg2);padding:4px;border-radius:var(--rs)">
+        <button id="fp-method-email" style="flex:1;padding:7px;font-size:12px;font-weight:600;border-radius:9px;border:none;background:var(--acc);color:#fff;cursor:pointer;transition:all .2s">📧 Email + Hall Ticket</button>
+        <button id="fp-method-hall"  style="flex:1;padding:7px;font-size:12px;font-weight:600;border-radius:9px;border:none;background:none;color:var(--t2);cursor:pointer;transition:all .2s">🎓 Hall Ticket + DOB</button>
+      </div>
+      <div id="fp-email-method">
+        <div class="fg"><label class="fl" for="fp-email">Registered Email</label><input class="fi" id="fp-email" type="email" placeholder="you@college.edu" autocomplete="email" aria-label="Registered email address"></div>
+        <div class="fg"><label class="fl" for="fp-hall">Hall Ticket No.</label><input class="fi" id="fp-hall" placeholder="e.g. 25P81A6601" aria-label="Hall ticket number"></div>
+      </div>
+      <div id="fp-hall-method" style="display:none">
+        <div class="fg"><label class="fl" for="fp-hall2">Hall Ticket No.</label><input class="fi" id="fp-hall2" placeholder="e.g. 25P81A6601" aria-label="Hall ticket number (confirm)"></div>
+        <div class="fg"><label class="fl" for="fp-dob">Date of Birth</label><input class="fi" id="fp-dob" type="date" autocomplete="bday" aria-label="Date of birth"></div>
+      </div>
+      <div class="errbx" id="fp-err" role="alert" style="display:none"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+        <button class="btn sec" data-close="forgot">Cancel</button>
+        <button class="btn pri" id="fp-verify-btn">Verify Identity →</button>
+      </div>
+    </div>
+    <div id="fp-step2" style="display:none">
+      <div class="fg"><label class="fl" for="fp-new">New Password (min 8 chars)</label><div style="position:relative"><input class="fi" type="password" id="fp-new" placeholder="••••••••" autocomplete="new-password" required aria-label="New password"> <button type="button" tabindex="-1" onclick="var i=document.getElementById('fp-new');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;line-height:1">👁</button></div></div>
+      <div class="fg"><label class="fl" for="fp-cnf">Confirm New Password</label><div style="position:relative"><input class="fi" type="password" id="fp-cnf" placeholder="••••••••" autocomplete="new-password" required aria-label="Confirm new password"> <button type="button" tabindex="-1" onclick="var i=document.getElementById('fp-cnf');i.type=i.type==='password'?'text':'password';this.textContent=i.type==='password'?'👁':'🙈'" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:16px;color:var(--t3);padding:0;line-height:1">👁</button></div></div>
+      <div class="errbx" id="fp-err2" role="alert" style="display:none"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+        <button class="btn sec" id="fp-back-btn">← Back</button>
+        <button class="btn pri" id="btn-submit-new-pass">Save New Password →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BIO EDIT OVERLAY -->
+<div class="ovl" id="ovl-bio" role="dialog" aria-modal="true" aria-label="Edit bio" style="display:none;z-index:9999">
+  <div class="modal" style="max-width:460px">
+    <div class="mhdr">
+      <div class="mtitle">✏️ Edit Bio</div>
+      <button class="xbtn" data-close="bio" aria-label="Close">✕</button>
+    </div>
+    <div class="fg">
+      <label class="fl" for="bio-input">About you</label>
+      <textarea class="fi" id="bio-input" placeholder="e.g. CSE final year, chess club, open to study groups 🎯"
+        maxlength="200" style="min-height:100px;resize:none" aria-describedby="bio-char-count"></textarea>
+      <div class="char-counter" id="bio-char-count" aria-live="polite" style="text-align:right">200 left</div>
+    </div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+      <button class="btn sec" data-close="bio">Cancel</button>
+      <button class="btn pri" id="btn-save-bio">Save Bio →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FAB -->
+<div id="fab-wrap">
+  <div id="fab-menu" role="menu" aria-label="Create options">
+    <button role="menuitem" data-action="open-poll"     style="display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--t1);cursor:pointer;box-shadow:var(--sh);backdrop-filter:blur(10px)">📊 Poll</button>
+    <button role="menuitem" data-action="open-schedule" style="display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--t1);cursor:pointer;box-shadow:var(--sh);backdrop-filter:blur(10px)">⏰ Schedule Post</button>
+    <button role="menuitem" data-action="open-doubt"    style="display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--t1);cursor:pointer;box-shadow:var(--sh);backdrop-filter:blur(10px)">💡 Ask Doubt</button>
+    <button role="menuitem" data-action="open-note"     style="display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--t1);cursor:pointer;box-shadow:var(--sh);backdrop-filter:blur(10px)">📚 Share Notes</button>
+    <button role="menuitem" data-action="open-post"     style="display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:99px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--t1);cursor:pointer;box-shadow:var(--sh);backdrop-filter:blur(10px)">📢 Post</button>
+  </div>
+  <button id="fab" aria-label="Create new post" aria-expanded="false" aria-controls="fab-menu" aria-haspopup="menu">+</button>
+</div>
+
+<!-- PWA INSTALL BANNER -->
+<div id="pwa-banner" role="banner" style="display:none">
+  <span class="pwa-ico" aria-hidden="true">📱</span>
+  <div class="pwa-txt">
+    <div class="pwa-title">Install CampusNest</div>
+    <div class="pwa-sub">Add to home screen for the full app experience</div>
+  </div>
+  <button class="btn pri" id="btn-pwa-install" style="flex-shrink:0;white-space:nowrap">Install</button>
+  <button class="xbtn" id="btn-pwa-dismiss" aria-label="Dismiss install banner" style="flex-shrink:0">✕</button>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div id="toasts" aria-live="polite" aria-atomic="false" role="status"></div>
+
+<!-- IMAGE LIGHTBOX -->
+<div class="img-lightbox" id="img-lightbox" onclick="this.classList.remove('open')" role="dialog" aria-modal="true" aria-label="Image preview">
+  <img id="img-lightbox-src" src="" alt="Full size image preview">
+</div>
+
+<!-- VISUALLY HIDDEN UTILITY CLASS (accessibility) -->
+  <link rel="stylesheet" href="css/09-utilities.css">
+
+  <link rel="stylesheet" href="css/10-theme-v2.css">
+
+  <link rel="stylesheet" href="css/11-theme-v3.css">
+  <link rel="stylesheet" href="css/12-brand.css">
+  <link rel="stylesheet" href="css/13-mobile.css">
+
+
+
+<!--
+  Main app JS — loaded as ES module.
+  Vite replaces this with the bundled output in production.
+-->
+
+
+
+<script src="js/03-app-core.js"></script>
+<script src="js/04-app-auth.js"></script>
+<script src="js/05-app-feed.js"></script>
+<script src="js/06-app-profile.js"></script>
+<script src="js/07-app-chat.js"></script>
+<script src="js/08-app-onboarding.js"></script>
+<script src="js/09-app-extras.js"></script>
+
+<script src="js/10a-features-ui.js"></script>
+<script src="js/10b-features-tt.js"></script>
+<script src="js/10c-features-app.js"></script>
+<script src="js/10d-features-more.js"></script>
+
+<script src="js/99-event-delegation.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* 02-tokens.css — CampusNest stylesheet set, loaded in order from index.html */
+/* ═══════════════════════════════════════════════════════
+   DESIGN TOKENS — CAMPUSNEST  ·  "Campus Sunrise"
+   Light (cream) is default; dark = "Midnight Ink".
+═══════════════════════════════════════════════════════ */
+:root, [data-theme="light"] {
+  --acc-rgb:   106, 77, 255;
+  --acc2-rgb:  255, 122, 89;
+  --acc3-rgb:  255, 79, 154;
+  --grn-rgb:   18, 184, 134;
+  --gold-rgb:  255, 176, 32;
+  --blu-rgb:   47, 155, 255;
+
+  --bg:           #FFF8EE;
+  --bg2:          #FFF0DC;
+  --bg3:          #F0EAFF;
+  --card:         rgba(255, 255, 255, 0.92);
+  --card-solid:   #FFFFFF;
+  --border:       rgba(35, 28, 77, 0.12);
+
+  --t1:   #231C4D;
+  --t2:   #4F4878;
+  --t3:   #766F9A;
+
+  --acc:  #6A4DFF;
+  --acc2: #FF7A59;
+  --acc3: #FF4F9A;
+  --grn:  #12B886;
+  --gold: #FFB020;
+  --blu:  #2F9BFF;
+
+  --sh:  0 6px 22px rgba(70, 45, 170, 0.09), 0 1px 3px rgba(35, 28, 77, 0.06);
+  --shL: 0 24px 70px rgba(70, 45, 170, 0.20), 0 4px 14px rgba(35, 28, 77, 0.10);
+  --glow:  0 8px 28px rgba(106, 77, 255, 0.35);
+  --glow2: 0 8px 28px rgba(255, 122, 89, 0.35);
+
+  --r:  24px;
+  --rs: 14px;
+  --glass: blur(14px) saturate(150%);
+
+  --aurora-a: #6A4DFF;
+  --aurora-b: #FF7A59;
+  --aurora-c: #FF4F9A;
+  --aurora-d: #FFB020;
+
+  --sp-xs:  4px;  --sp-sm:  8px;  --sp-md:  14px; --sp-lg:  20px; --sp-xl:  28px; --sp-2xl: 48px;
+  --fs-xs:   10px; --fs-sm:   11px; --fs-base: 13px; --fs-md:   14px;
+  --fs-lg:   16px; --fs-xl:   18px; --fs-2xl:  23px; --fs-3xl:  28px;
+
+  --tr-fast:   all 0.18s ease;
+  --tr-base:   all 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+  --tr-spring: all 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+  --tr-bounce: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --anim-nebula:   28s;
+  --anim-orb:      22s;
+  --anim-border:   5s;
+  --anim-skeleton: 2.2s;
+}
+
+[data-theme="dark"] {
+  --acc-rgb:   142, 117, 255;
+  --acc2-rgb:  255, 140, 107;
+  --acc3-rgb:  255, 107, 174;
+  --grn-rgb:   61, 219, 169;
+  --gold-rgb:  255, 194, 77;
+  --blu-rgb:   93, 180, 255;
+
+  --bg:           #16122E;
+  --bg2:          #1D1840;
+  --bg3:          #251F4F;
+  --card:         rgba(255, 255, 255, 0.055);
+  --card-solid:   #1F1A42;
+  --border:       rgba(255, 255, 255, 0.11);
+
+  --t1:   #F7F3FF;
+  --t2:   #BDB6E2;
+  --t3:   #8B84B5;
+
+  --acc:  #8E75FF;
+  --acc2: #FF8C6B;
+  --acc3: #FF6BAE;
+  --grn:  #3DDBA9;
+  --gold: #FFC24D;
+  --blu:  #5DB4FF;
+
+  --sh:  0 8px 30px rgba(0, 0, 0, 0.35);
+  --shL: 0 28px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  --glow:  0 8px 28px rgba(142, 117, 255, 0.45);
+  --glow2: 0 8px 28px rgba(255, 140, 107, 0.40);
+  --glass: blur(16px) saturate(160%);
+}

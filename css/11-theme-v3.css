@@ -1,0 +1,418 @@
+/* 12-theme-v3.css — CampusNest stylesheet set */
+
+/* ══════════════════════════════════════════════════════════════
+   CAMPUSNEST — unified theme (landing palette everywhere)
+   + dialogs, badges & achievement motion, simple loader bar
+   ══════════════════════════════════════════════════════════════ */
+
+/* ── 1. One palette for the whole product ── */
+html[data-theme="dark"]{
+  --acc:#7C5CFC !important;   --acc-rgb:124, 92, 252 !important;
+  --acc2:#FF5FA0 !important;   --acc2-rgb:255, 95, 160 !important;
+  --acc3:#FF4F9A !important;   --acc3-rgb:255, 79, 154 !important;
+  --gold:#FFB830 !important;   --gold-rgb:255, 184, 48 !important;
+  --grn:#3DDBA9 !important;   --grn-rgb:61, 219, 169 !important;
+  --blu:#5DB4FF !important;   --blu-rgb:93, 180, 255 !important;
+  --acc-deep:#5B3FD6 !important;
+
+  --bg:  #070912 !important;
+  --bg2: #0C1024 !important;
+  --bg3: #151A38 !important;
+  --card: rgba(255,255,255,.045) !important;
+  --card-solid: #10142B !important;
+  --surface: #10142B !important;
+  --panel: rgba(18,22,46,.86) !important;
+  --panel-2: rgba(255,255,255,.035) !important;
+  --border: rgba(255,255,255,.09) !important;
+
+  --t1: #F4F2FF !important;
+  --t2: #B7B3D6 !important;
+  --t3: #7E7AA3 !important;
+
+  --sh: 0 10px 30px rgba(0,0,0,.45) !important;
+  --shL: 0 30px 90px rgba(0,0,0,.65), 0 0 0 1px rgba(255,255,255,.05) !important;
+  --glow: 0 10px 30px rgba(124,92,252,.38) !important;
+  --ink-rgb: 255,255,255;
+}
+html[data-theme="light"]{
+  --acc:#6A4DFF !important;   --acc-rgb:106, 77, 255 !important;
+  --acc2:#FF4F9A !important;   --acc2-rgb:255, 79, 154 !important;
+  --acc3:#FF2E88 !important;   --acc3-rgb:255, 46, 136 !important;
+  --gold:#F5A524 !important;   --gold-rgb:245, 165, 36 !important;
+  --grn:#12B886 !important;   --grn-rgb:18, 184, 134 !important;
+  --blu:#2F9BFF !important;   --blu-rgb:47, 155, 255 !important;
+  --acc-deep:#5236CC !important;
+
+  --bg:  #F6F4FF !important;
+  --bg2: #EFEBFF !important;
+  --bg3: #E4DEFF !important;
+  --card: #FFFFFF !important;
+  --card-solid: #FFFFFF !important;
+  --surface: #FFFFFF !important;
+  --panel: #FFFFFF !important;
+  --panel-2: #F7F5FF !important;
+  --border: rgba(35,28,77,.10) !important;
+
+  --t1: #1B1738 !important;
+  --t2: #4F4878 !important;
+  --t3: #766F9A !important;
+
+  --sh: 0 6px 22px rgba(70,45,170,.08), 0 1px 3px rgba(35,28,77,.05) !important;
+  --shL: 0 26px 70px rgba(70,45,170,.18), 0 4px 14px rgba(35,28,77,.08) !important;
+  --glow: 0 10px 26px rgba(106,77,255,.30) !important;
+  --ink-rgb: 27,23,56;
+}
+
+/* ── 2. Surfaces follow the landing look ── */
+html[data-theme] body{
+  background-color: var(--bg) !important;
+  color: var(--t1);
+}
+html[data-theme] #appPage{
+  background:
+    radial-gradient(ellipse 80% 50% at 12% -10%, rgba(var(--acc-rgb),.16), transparent 60%),
+    radial-gradient(ellipse 60% 45% at 92% 108%, rgba(var(--acc2-rgb),.10), transparent 60%),
+    var(--bg) !important;
+  color: var(--t1) !important;
+}
+html[data-theme] .sidebar{
+  background: var(--panel) !important;
+  border-right: 1px solid var(--border) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+}
+html[data-theme] .topbar{
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--border) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+}
+html[data-theme] .rcol{
+  background: var(--panel) !important;
+  border-left: 1px solid var(--border) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
+  backdrop-filter: blur(20px) saturate(150%) !important;
+}
+html[data-theme] .card,
+html[data-theme] .post,
+html[data-theme] .pcard,
+html[data-theme] .sc,
+html[data-theme] .rc-card,
+html[data-theme] .quick-composer,
+html[data-theme] .chat-pane,
+html[data-theme] .welcome-stepper,
+html[data-theme] .tabs,
+html[data-theme] .ic,
+html[data-theme] #mobile-nav{
+  background: var(--card-solid) !important;
+  border-color: var(--border) !important;
+  color: var(--t1) !important;
+}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .post,
+html[data-theme="dark"] .pcard,
+html[data-theme="dark"] .sc,
+html[data-theme="dark"] .rc-card,
+html[data-theme="dark"] .quick-composer,
+html[data-theme="dark"] .welcome-stepper,
+html[data-theme="dark"] .tabs{
+  background: var(--panel-2) !important;
+  -webkit-backdrop-filter: blur(14px) !important;
+  backdrop-filter: blur(14px) !important;
+}
+html[data-theme] .btn.pri,
+html[data-theme] .btnfull,
+html[data-theme] .lw-btn{
+  background: linear-gradient(135deg, var(--acc), var(--acc2)) !important;
+  border: none !important;
+  color: #fff !important;
+  box-shadow: 0 8px 24px rgba(var(--acc-rgb),.32) !important;
+}
+html[data-theme] .btn.pri:hover,
+html[data-theme] .btnfull:hover{ box-shadow: 0 12px 30px rgba(var(--acc-rgb),.42) !important; }
+html[data-theme] .btn.sec{
+  background: var(--panel-2) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--t1) !important;
+}
+html[data-theme] .tab.on{
+  background: linear-gradient(135deg, var(--acc), var(--acc2)) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 6px 18px rgba(var(--acc-rgb),.30) !important;
+}
+html[data-theme] .fi,
+html[data-theme] .srch{
+  background: var(--panel-2) !important;
+  border-color: var(--border) !important;
+  color: var(--t1) !important;
+}
+html[data-theme] .fi:focus,
+html[data-theme] .srch:focus-within{
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 0 3px rgba(var(--acc-rgb),.16) !important;
+}
+html[data-theme] .ni.on{
+  background: rgba(var(--acc-rgb),.14) !important;
+  color: var(--t1) !important;
+  border-color: rgba(var(--acc-rgb),.28) !important;
+}
+
+/* ── 3. Dialogs, restyled to the landing theme ── */
+.ovl, #ovl{
+  background: rgba(4,6,16,.74) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+}
+[data-theme="light"] .ovl, [data-theme="light"] #ovl{
+  background: rgba(28,22,60,.38) !important;
+}
+.modal{
+  background: linear-gradient(180deg, var(--card-solid), var(--bg2)) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 24px !important;
+  padding: 22px !important;
+  box-shadow: 0 30px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  position: relative;
+  overflow: hidden;
+  animation: cnDialogIn .34s cubic-bezier(.16,1,.3,1) both !important;
+}
+[data-theme="light"] .modal{
+  box-shadow: 0 30px 80px rgba(70,45,170,.20), inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+.modal::before{
+  content:''; position:absolute; top:0; left:14px; right:14px; height:1px; pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(var(--acc-rgb),.75),rgba(var(--acc2-rgb),.65),transparent);
+}
+.modal > .mhdr:first-child{
+  margin:-4px 0 16px; padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.mtitle{
+  font-family:'Plus Jakarta Sans','Inter',sans-serif;
+  font-size:17px !important; font-weight:800 !important; letter-spacing:-.3px;
+}
+.xbtn{
+  width:32px; height:32px; display:grid; place-items:center; flex-shrink:0;
+  border-radius:50% !important; background:var(--panel-2) !important;
+  border:1px solid var(--border) !important; color:var(--t2) !important;
+  font-size:13px !important; line-height:1; transition:all .2s;
+}
+.xbtn:hover{ background:rgba(var(--acc-rgb),.14) !important; color:var(--acc) !important; transform:rotate(90deg); }
+@keyframes cnDialogIn{
+  from{ opacity:0; transform:translateY(14px) scale(.97); }
+  to{ opacity:1; transform:none; }
+}
+/* inline overlays built in JS (they use inline background styles) */
+[id$="-ovl"]{ -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+
+/* ── 4. Loader: simple left → right bar ── */
+.cn-loader{
+  position:fixed; inset:0; z-index:10000;
+  display:flex; align-items:center; justify-content:center;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(var(--acc-rgb),.16), transparent 62%),
+    var(--bg);
+  animation:cnlIn .28s ease both;
+}
+@keyframes cnlIn{ from{opacity:0} to{opacity:1} }
+.cn-loader.out{ opacity:0; transition:opacity .4s ease; }
+.cnl-inner{
+  width:min(320px, 78vw); display:flex; flex-direction:column; gap:14px;
+  padding:26px 24px; border-radius:22px;
+  background: var(--card-solid);
+  border:1px solid var(--border);
+  box-shadow: 0 30px 80px rgba(0,0,0,.45);
+  position:relative; overflow:hidden;
+}
+.cnl-inner::before{
+  content:''; position:absolute; top:0; left:20px; right:20px; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(var(--acc-rgb),.7),rgba(var(--acc2-rgb),.6),transparent);
+}
+.cnl-brand{
+  display:flex; align-items:center; gap:9px;
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:17px; font-weight:800; letter-spacing:-.4px; color:var(--t1);
+}
+.cnl-brand b{ background:linear-gradient(135deg,var(--acc),var(--acc2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
+.cnl-mark{
+  width:30px; height:30px; border-radius:9px; display:grid; place-items:center; font-size:15px;
+  background:linear-gradient(135deg,var(--acc),var(--acc2)); color:#fff;
+  box-shadow:0 6px 16px rgba(var(--acc-rgb),.35);
+}
+.cnl-track{
+  position:relative; height:6px; border-radius:99px; overflow:hidden;
+  background: rgba(var(--acc-rgb),.12);
+}
+.cnl-fill{
+  height:100%; width:0%; border-radius:99px;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  transition: width .22s cubic-bezier(.4,0,.2,1);
+  position:relative;
+}
+.cnl-fill::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:translateX(-100%); animation:cnlSheen 1.6s ease-in-out infinite;
+}
+@keyframes cnlSheen{ to{ transform:translateX(100%); } }
+.cnl-row{ display:flex; align-items:center; justify-content:space-between; font-size:11.5px; }
+#cnl-msg{ color:var(--t3); }
+#cnl-num{ color:var(--acc); font-weight:800; font-variant-numeric:tabular-nums; }
+
+/* ── 5. Badges + achievement motion ── */
+.cn-badge{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:4px 11px 4px 4px; border-radius:999px; position:relative; overflow:hidden;
+  font-size:11.5px; font-weight:700; letter-spacing:.1px;
+  background:linear-gradient(135deg, rgba(var(--acc-rgb),.10), rgba(var(--acc2-rgb),.06));
+  border:1px solid rgba(var(--acc-rgb),.24);
+  color:var(--t1);
+  transition:transform .22s cubic-bezier(.34,1.56,.64,1), box-shadow .22s;
+}
+.cn-badge:hover{ transform:translateY(-2px); box-shadow:0 8px 20px rgba(var(--acc-rgb),.22); }
+.cn-badge::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);
+  transform:translateX(-130%);
+}
+.cn-badge:hover::after{ animation:cnBadgeSheen .8s ease; }
+.cn-badge-ico{
+  width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:11px;
+  background:linear-gradient(135deg, var(--acc), var(--acc2)); color:#fff;
+  box-shadow:0 3px 8px rgba(var(--acc-rgb),.35);
+}
+.cn-badge-mini{
+  display:inline-flex; align-items:center; gap:4px; padding:2px 8px; border-radius:999px;
+  font-size:9.5px; font-weight:800; letter-spacing:.2px;
+  background:rgba(var(--acc-rgb),.12); border:1px solid rgba(var(--acc-rgb),.26); color:var(--acc);
+  vertical-align:middle; margin-left:5px;
+}
+@keyframes cnBadgeIn{ from{opacity:0; transform:scale(.8) translateY(4px);} to{opacity:1; transform:none;} }
+@keyframes cnBadgeSheen{ to{ transform:translateX(130%); } }
+
+/* achievement / level-up card */
+.cn-ach{
+  position:fixed; inset:0; z-index:10001; display:flex; align-items:center; justify-content:center; padding:18px;
+  background:rgba(3,5,14,.78);
+  -webkit-backdrop-filter:blur(16px); backdrop-filter:blur(16px);
+  animation:cnFade .28s ease both;
+}
+@keyframes cnFade{ from{opacity:0} to{opacity:1} }
+.cn-ach-card{
+  position:relative; width:min(340px,92vw); padding:26px 22px 20px; text-align:center; overflow:hidden;
+  border-radius:26px; border:1px solid var(--border);
+  background:linear-gradient(180deg,var(--card-solid),var(--bg2));
+  box-shadow:0 30px 90px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06);
+  animation:cnAchIn .55s cubic-bezier(.34,1.4,.64,1) both;
+}
+@keyframes cnAchIn{
+  0%{ opacity:0; transform:translateY(26px) scale(.9); }
+  60%{ opacity:1; transform:translateY(-4px) scale(1.02); }
+  100%{ opacity:1; transform:none; }
+}
+.cn-ach-glow{
+  position:absolute; top:-90px; left:50%; transform:translateX(-50%);
+  width:260px; height:180px; pointer-events:none;
+  background:radial-gradient(ellipse at center, rgba(var(--acc-rgb),.35), transparent 70%);
+  animation:cnAchPulse 3s ease-in-out infinite;
+}
+@keyframes cnAchPulse{ 0%,100%{ opacity:.65; } 50%{ opacity:1; } }
+.cn-ach-medal{
+  position:relative; width:96px; height:96px; margin:4px auto 14px; display:grid; place-items:center;
+}
+.cn-ach-ring{
+  position:absolute; inset:0; border-radius:50%;
+  background:conic-gradient(from 0deg, var(--acc), var(--acc2), var(--gold), var(--acc3), var(--acc));
+  -webkit-mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask:radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  animation:cnSpin 4.5s linear infinite;
+}
+@keyframes cnSpin{ to{ transform:rotate(360deg); } }
+.cn-ach-disc{
+  width:74px; height:74px; border-radius:50%; display:grid; place-items:center; font-size:32px;
+  background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.22), rgba(var(--acc-rgb),.22) 60%, transparent);
+  border:1px solid rgba(var(--acc-rgb),.3);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 10px 26px rgba(var(--acc-rgb),.28);
+  animation:cnMedalPop .7s cubic-bezier(.34,1.6,.64,1) .1s both;
+}
+@keyframes cnMedalPop{ 0%{ transform:scale(.3) rotate(-14deg); opacity:0; } 100%{ transform:none; opacity:1; } }
+.cn-ach-kicker{
+  font-size:10px; font-weight:800; letter-spacing:2.4px; text-transform:uppercase;
+  color:var(--acc); margin-bottom:6px;
+}
+.cn-ach-title{
+  font-family:'Plus Jakarta Sans',sans-serif; font-size:22px; font-weight:800; letter-spacing:-.4px;
+  color:var(--t1); margin-bottom:6px;
+}
+.cn-ach-desc{ font-size:12.5px; line-height:1.6; color:var(--t2); margin-bottom:16px; }
+.cn-ach-btn{
+  width:100%; padding:12px; border:none; border-radius:14px; cursor:pointer;
+  font-size:13.5px; font-weight:800; color:#fff;
+  background:linear-gradient(135deg,var(--acc),var(--acc2));
+  box-shadow:0 10px 26px rgba(var(--acc-rgb),.32);
+  transition:transform .16s, box-shadow .2s;
+}
+.cn-ach-btn:hover{ transform:translateY(-1px); box-shadow:0 14px 32px rgba(var(--acc-rgb),.42); }
+.cn-ach-btn:active{ transform:scale(.98); }
+.cn-ach-timer{
+  position:absolute; left:0; right:0; bottom:0; height:3px; background:rgba(var(--acc-rgb),.15);
+}
+.cn-ach-timer i{
+  display:block; height:100%; width:100%; transform-origin:left;
+  background:linear-gradient(90deg,var(--acc),var(--acc2));
+  animation:cnAchTimer 9s linear forwards;
+}
+@keyframes cnAchTimer{ to{ transform:scaleX(0); } }
+.cn-spark{
+  position:absolute; width:6px; height:6px; border-radius:50%; pointer-events:none;
+  background:var(--acc); opacity:0; animation:cnSpark 1.5s ease-out forwards;
+}
+@keyframes cnSpark{
+  0%{ opacity:1; transform:translate(0,0) scale(1); }
+  100%{ opacity:0; transform:translate(var(--dx), var(--dy)) scale(.2); }
+}
+
+/* light mode: solid surfaces (blur over a light backdrop renders grey) */
+html[data-theme="light"] .sidebar,
+html[data-theme="light"] .topbar,
+html[data-theme="light"] .rcol,
+html[data-theme="light"] .card,
+html[data-theme="light"] .post,
+html[data-theme="light"] .pcard,
+html[data-theme="light"] .sc,
+html[data-theme="light"] .rc-card,
+html[data-theme="light"] .quick-composer,
+html[data-theme="light"] .welcome-stepper,
+html[data-theme="light"] .tabs{
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* softer default profile banner (was a loud pink block) */
+html[data-theme] .pbanner{
+  background: linear-gradient(135deg,
+    rgba(var(--acc-rgb),.55) 0%,
+    rgba(var(--acc2-rgb),.42) 55%,
+    rgba(var(--acc-rgb),.30) 100%) !important;
+  background-size: 180% 180% !important;
+}
+html[data-theme="light"] .pbanner{
+  background: linear-gradient(135deg,
+    rgba(var(--acc-rgb),.30) 0%,
+    rgba(var(--acc2-rgb),.22) 55%,
+    rgba(var(--acc-rgb),.16) 100%) !important;
+}
+
+/* re-rendered lists: no entry animation (stops the feed blinking on every sync) */
+.cn-no-anim > *{ animation: none !important; }
+
+/* ── 6. Footer credit ── */
+#credit-footer{
+  color: var(--t3) !important;
+  font-size: 10.5px !important;
+  letter-spacing: .3px;
+  display:none;
+}
+/* only inside the signed-in app — never floating over the landing page */
+body.app-ready #credit-footer{ display:block !important; }
+#credit-footer b{ color: var(--acc); font-weight: 700; }

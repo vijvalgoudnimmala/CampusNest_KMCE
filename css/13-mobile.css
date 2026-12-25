@@ -1,0 +1,102 @@
+/* ══════════════════════════════════════════════════════════════════════
+   13-mobile.css — phone layout fixes (Safari / iOS included)
+   • tap the dimmed page to close the sidebar
+   • no bottom nav: the hamburger sidebar is the only navigation
+   • dynamic viewport height so nothing is cut off under Safari's toolbars
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── sidebar scrim (only on phones) ── */
+#sidebar-scrim{ display:none; }
+
+@media (max-width: 768px){
+  #sidebar-scrim{
+    display: block;
+    position: fixed; inset: 0; z-index: 85;
+    background: rgba(3,4,10,.55);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    opacity: 0; pointer-events: none;
+    transition: opacity .28s ease;
+  }
+  body.sb-open #sidebar-scrim{ opacity: 1; pointer-events: auto; }
+  body.sb-open{ overflow: hidden; }
+
+  /* the bottom nav is gone — the FAB can sit lower */
+  #mobile-nav{ display: none !important; }
+  #fab, #fab-wrap{
+    bottom: calc(22px + env(safe-area-inset-bottom, 0px)) !important;
+    right: 14px !important;
+  }
+  .content{ padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)) !important; }
+
+  /* iOS zooms the page when a control smaller than 16px is focused */
+  input, select, textarea{ font-size: 16px !important; }
+}
+
+/* ── viewport height that matches what Safari actually shows ── */
+#appPage, .main, .sidebar, .rcol{ height: 100vh; }
+@supports (height: 100dvh){
+  #appPage, .main, .sidebar, .rcol{ height: 100dvh; }
+}
+@supports (-webkit-touch-callout: none){
+  /* iOS Safari before 15.4 */
+  #appPage, .main, .sidebar, .rcol{ min-height: -webkit-fill-available; }
+}
+
+.sidebar{
+  padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  -webkit-overflow-scrolling: touch;
+}
+
+/* never let a stray wide element push the page sideways on a phone */
+html, body{ max-width: 100%; overflow-x: hidden; }
+.content{ -webkit-overflow-scrolling: touch; }
+
+/* ── composer: three even buttons instead of 2 + 1 ── */
+@media (max-width: 768px){
+  .quick-composer .qc-row, .qc-row{ display: grid !important; grid-template-columns: repeat(3, 1fr) !important; gap: 7px !important; }
+  .qc-btn{ padding: 10px 6px !important; font-size: 12px !important; gap: 5px !important; }
+  .qc-btn span{ font-size: 11.5px; }
+
+  /* filter chips: wrap so nothing hides off-screen */
+  .tabs{ flex-wrap: wrap !important; row-gap: 6px !important; }
+  .tabs .chip, .tabs .tab{ flex: 0 0 auto; }
+
+  /* the credit line lives in the sidebar on phones, not floating over content */
+  body.app-ready #credit-footer, #credit-footer{ display: none !important; }
+}
+
+/* admin stats: five across on wide screens instead of 4 + 1 */
+@media (min-width: 1100px){
+  #admin-stats{ grid-template-columns: repeat(5, minmax(0,1fr)) !important; }
+}
+
+/* ── notifications on a phone: full width above the FAB ── */
+@media (max-width: 768px){
+  html[data-theme] #toasts{
+    left: 10px !important; right: 10px !important;
+    width: auto !important;
+    bottom: calc(16px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html[data-theme] .toast{ padding: 11px 12px 12px !important; }
+}
+
+/* ── modals must scroll on a phone (Edit Profile was clipped) ── */
+html[data-theme] .modal{
+  max-height: 86vh;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch;
+}
+@media (max-width: 768px){
+  #ovl .modal{
+    max-height: 88dvh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── rating card: lives in the right rail on desktop, in Profile on phones ── */
+#profile-rate-card{ display: none; }
+@media (max-width: 768px){
+  #profile-rate-card{ display: block !important; }
+}
