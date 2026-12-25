@@ -3,7 +3,12 @@
 A verified campus community for KMCE students — feed, notes, doubts, marketplace, chat,
 leaderboard, XP wheel and admin-managed section timetables.
 
-Originally one 900 KB `index.html`; now split into a normal project structure.
+# CampusNest
+
+> **Live Demo:** [campusnestv1.netlify.app](https://campusnestv1.netlify.app/)
+
+A verified campus community for KMCE students — feed, notes, doubts, marketplace, chat,
+leaderboard, XP wheel and admin-managed section timetables.
 
 ---
 
