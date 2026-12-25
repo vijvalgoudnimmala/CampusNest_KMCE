@@ -1,7 +1,19 @@
 
 # CampusNest
 
-<a href="https://campusnestv1.netlify.app/"><img src="https://img.shields.io/badge/Live%20Site-campusnestv1.netlify.app-6A4DFF?style=for-the-badge" alt="Live Site"></a>
+<p>
+  <a href="https://campusnestv1.netlify.app/"><img src="https://img.shields.io/badge/Live%20Site-campusnestv1.netlify.app-6A4DFF?style=for-the-badge&logo=netlify&logoColor=white" alt="Live Site"></a>
+  <a href="https://github.com/vijvalgoudnimmala/CampusNest_KMCE/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License"></a>
+  <a href="https://github.com/vijvalgoudnimmala/CampusNest_KMCE/stargazers"><img src="https://img.shields.io/github/stars/vijvalgoudnimmala/CampusNest_KMCE?style=for-the-badge&color=F59E0B" alt="GitHub Stars"></a>
+</p>
+
+<p>
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=black" alt="Supabase">
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript">
+</p>
 
 A verified campus community for KMCE students — feed, notes, doubts, marketplace, chat,
 leaderboard, XP wheel and admin-managed section timetables.
