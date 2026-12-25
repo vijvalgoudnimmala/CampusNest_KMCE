@@ -1,13 +1,12 @@
+
 # CampusNest
+
+[[https://img.shields.io/badge/Live%20Site-campusnestv1.netlify.app-6A4DFF?style=for-the-badge]](https://campusnestv1.netlify.app/)
 
 A verified campus community for KMCE students — feed, notes, doubts, marketplace, chat,
 leaderboard, XP wheel and admin-managed section timetables.
 
-# CampusNest
-https://img.shields.io/badge/Live%20Site-campusnestv1.netlify.app-6A4DFF?style=for-the-badge
-
-A verified campus community for KMCE students — feed, notes, doubts, marketplace, chat,
-leaderboard, XP wheel and admin-managed section timetables.
+Originally one 900 KB `index.html`; now split into a normal project structure.
 
 ---
 
