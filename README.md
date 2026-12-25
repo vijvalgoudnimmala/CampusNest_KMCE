@@ -4,7 +4,7 @@
 <p>
   <a href="https://campusnestv1.netlify.app/"><img src="https://img.shields.io/badge/Live%20Site-campusnestv1.netlify.app-6A4DFF?style=for-the-badge&logo=netlify&logoColor=white" alt="Live Site"></a>
   <a href="https://github.com/vijvalgoudnimmala/CampusNest_KMCE/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-MIT-22C55E?style=for-the-badge" alt="MIT License"></a>
-  <a href="https://github.com/vijvalgoudnimmala/CampusNest_KMCE/stargazers"><img src="https://img.shields.io/github/stars/vijvalgoudnimmala/CampusNest_KMCE?style=for-the-badge&color=F59E0B" alt="GitHub Stars"></a>
+  <a href="docs/Campus_Nest_Manual.pdf"><img src="https://img.shields.io/badge/User%20Manual-PDF-EF4444?style=for-the-badge&logo=adobeacrobatreader&logoColor=white" alt="User Manual PDF"></a>
 </p>
 
 <p>
