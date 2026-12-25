@@ -4,7 +4,7 @@ A verified campus community for KMCE students — feed, notes, doubts, marketpla
 leaderboard, XP wheel and admin-managed section timetables.
 
 # CampusNest
-[[https://img.shields.io/badge/Live%20Site-campusnestv1.netlify.app-6A4DFF?style=for-the-badge]](https://campusnestv1.netlify.app/)
+https://img.shields.io/badge/Live%20Site-campusnestv1.netlify.app-6A4DFF?style=for-the-badge
 
 A verified campus community for KMCE students — feed, notes, doubts, marketplace, chat,
 leaderboard, XP wheel and admin-managed section timetables.
